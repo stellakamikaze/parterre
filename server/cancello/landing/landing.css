@@ -1,0 +1,312 @@
+@font-face { font-family: Quadri; src: url("{{FILE:quadri.woff2}}") format("woff2"); font-display: swap; }
+@font-face { font-family: Tondi; src: url("{{FILE:tondi.woff2}}") format("woff2"); font-display: swap; }
+@font-face { font-family: Besley; src: url("{{FILE:besley.woff2}}") format("woff2"); font-weight: 400 700; font-display: swap; }
+/* questi due sono del forum: chi poi entra li ha già */
+@font-face { font-family: Archivo; src: url(/assets/plugins/nodebb-plugin-personaggi/static/font/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Atkinson; src: url(/assets/plugins/nodebb-plugin-personaggi/static/font/atkinson-next.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+	--nero: #0b0b0d; --bianco: #f3f4f4; --giallo: #ffd400; --piano: #56595d;
+	/* i colori del forum, da server/modulo/scss/forum.scss */
+	--barra: #27466f; --fondo: #bdc8d6; --riq: #f5f6f8; --alt: #eceff3; --blu: #1f4478; --corpo: #22354f; --muto: #526178; --filo: #d0d7e1; --acc: #f7940a;
+	--lite: #ff5140; /* solo per i rapporti che vanno male, sempre insieme al tratto a zigzag */
+	--quadri: Quadri, "Courier New", monospace; --tondi: Tondi, Quadri, monospace; --testo: Besley, Georgia, serif;
+	--stretto: Archivo, "Arial Narrow", system-ui, sans-serif; --forum: Atkinson, system-ui, sans-serif;
+	--bordo: clamp(16px, 5vw, 96px); --suolo: clamp(104px, 16svh, 156px); --piega: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--bianco); overflow-anchor: none; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--nero); font: 1.25rem/1.5 var(--testo); overflow-x: clip; }
+h1, h2, p, ol, figure { margin: 0; padding: 0; font-weight: 400; }
+h1, h2 { text-wrap: balance; }
+img { display: block; }
+:focus-visible { outline: 4px solid currentColor; outline-offset: 5px; }
+
+.corsa { height: calc(var(--passi) * 120svh + 90svh); background: var(--nero); }
+.scena { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--nero); color: var(--bianco); }
+.scena > * { position: absolute; }
+
+/* La pagina parla coi quadri, chi visita coi tondi. */
+.voce { inset: clamp(28px, 8svh, 90px) var(--bordo) auto; text-align: center; font: clamp(2.75rem, 6.4vw, 7rem)/.88 var(--quadri); text-wrap: balance; opacity: 0; transition: opacity .5s; }
+.voce.si { opacity: 1; }
+
+.tu { left: 50%; top: var(--cy, 50%); width: var(--d); height: var(--d); translate: -50% -50%; z-index: 4; display: grid; place-items: center; padding: 0 .3em .1em; border: 0; border-radius: 50%; background: var(--giallo); color: var(--nero); font: var(--c)/.86 var(--tondi); text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: left .8s var(--piega), top .8s var(--piega), width .8s var(--piega), height .8s var(--piega), font-size .8s var(--piega), scale .2s; }
+.tu:hover { scale: 1.025; } .tu:active { scale: .97; }
+.tu { --d: min(33svh, 74vw); --cy: calc(97% - var(--d) / 2); --c: calc(var(--d) * .2); }
+/* L'onda che chiama sta sotto il pulsante e cambia solo misura e trasparenza: un'ombra che cresce, sul telefono, si ridisegna a ogni fotogramma. */
+.tu::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--giallo); opacity: 0; pointer-events: none; }
+:is([data-passo="0"], [data-passo="2"], .aperto[data-passo="1"]) .tu::after { animation: chiama 2.2s infinite; }
+[data-passo="1"] .tu { --d: calc(min(23svh, 30vw) * var(--resta, 1)); --c: calc(var(--d) * .24); --cy: 62%; transition: left .8s var(--piega), top .8s var(--piega), width .5s var(--piega), height .5s var(--piega), font-size .5s var(--piega), scale .2s; }
+[data-passo="2"] .tu { --d: calc(min(16svh, 34vw) * var(--urlo, 1)); --cy: 87.5%; --c: calc(var(--d) * var(--lettera, .36)); transition: left .8s var(--piega), top .8s var(--piega), width .25s var(--piega), height .25s var(--piega), font-size .25s var(--piega), scale .2s; }
+.taci[data-passo="1"] .tu { --cy: 125%; }
+@keyframes chiama { from { opacity: .7; } to { opacity: 0; scale: 1.28; } }
+.fuori .tu { --d: calc(var(--suolo) * .5); --cy: calc(100% - var(--suolo) * .67); --c: calc(var(--d) * .5); }
+/* A chi resta fermo: "tu" si allarga al posto degli altri cerchi e dice come si va avanti. */
+.consiglia.fuori .tu { --cy: calc(100% - var(--suolo) / 2); width: min(90vw, 11.5em); border-radius: 99px; --c: clamp(1.75rem, 2.4vw, 2.5rem); animation: saluta 2.4s .8s infinite; white-space: nowrap; }
+.terra i { transition: opacity .3s; } .consiglia .terra i { opacity: 0; }
+@keyframes saluta { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-9px); } }
+
+.terra { inset: auto 0 0; height: var(--suolo); z-index: 3; background: var(--bianco); translate: 0 101%; transition: translate .8s var(--piega); display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.4vw, 22px); padding-bottom: calc(var(--suolo) * .34); }
+.fuori .terra { translate: 0 0; }
+.terra i { width: calc(var(--suolo) * .28); aspect-ratio: 1; border-radius: 50%; background: var(--giallo); }
+.terra b { width: calc(var(--suolo) * .5); }
+/* Dalla platea in poi si va avanti scorrendo: è scritto sempre, sotto la fila. */
+.scorri { position: absolute; inset: auto 0 calc(var(--suolo) * .07); display: flex; align-items: center; justify-content: center; gap: .5em; color: var(--nero); font: clamp(1.625rem, 2.2vw, 2.125rem)/1 var(--tondi); white-space: nowrap; cursor: pointer; transition: opacity .3s; }
+.scorri svg { width: .8em; height: .8em; fill: none; stroke: currentColor; stroke-width: 3; } .fuori .scorri svg { animation: scende 1.8s infinite; } .consiglia .scorri { opacity: 0; }
+@keyframes scende { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+
+/* Chi stava già parlando: prima una conversazione sola, sopra il pulsante, poi le altre attorno a chi visita. Le posizioni le dà il codice. */
+.campo { inset: 0; z-index: 1; opacity: 0; transition: opacity .5s; pointer-events: none; }
+[data-passo="0"] .campo { opacity: 1; }
+[data-passo="1"] .campo { opacity: 1; z-index: 5; pointer-events: auto; cursor: pointer; }
+.campo > * { position: absolute; left: 0; top: 0; }
+.nodo { --bordo-nodo: transparent; width: var(--bw); margin-left: calc(var(--bw) / -2); background: var(--fondo); color: var(--corpo); border-radius: 6px; outline: 5px solid var(--bordo-nodo); font: 1.1875rem/1.36 var(--forum); opacity: 0; transform-origin: 50% 0; transition: opacity .4s, outline-color .15s, scale .8s var(--piega); }
+.nodo.vivo { opacity: 1; }
+.nodo h2 { padding: 8px 14px 9px; border-radius: 6px 6px 0 0; background: var(--barra); color: #fff; font: 700 1.125rem/1.2 var(--stretto); font-stretch: 80%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.una .nodo.capo { scale: var(--grande, 1); } .una :is(.nodo, .faccia):not(.capo) { opacity: 0; }
+.nodo > div { position: relative; margin: 8px; padding: 7px 12px 9px; background: var(--riq); border-radius: 5px; }
+.nodo .nome { font-size: 1.125rem; color: var(--blu); }
+.nodo .non { opacity: 0; }
+.nodo.silenzio { --bordo-nodo: var(--giallo); }
+/* Il varco: il posto dove si può parlare, giallo come chi visita. Il filo in basso dice quanto dura. Quando si parla, le parole stanno qui. */
+.varco { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border-radius: 5px; background: var(--giallo); color: var(--nero); opacity: 0; }
+.varco p { padding-bottom: .1em; font: clamp(1.75rem, 2.4vw, 2.5rem)/1 var(--tondi); } .varco i { position: absolute; inset: auto 0 0; height: 8px; background: var(--nero); transform-origin: 0 50%; }
+:is(.silenzio, .mio) .varco { opacity: 1; } .silenzio .varco { animation: apre .25s var(--piega); } .silenzio .varco i { animation: finisce var(--varco) linear forwards; } .mio .varco i { display: none; } :is(.zitti, .buio) .varco i, .buio:not(.annuncio) .tu::after { animation-play-state: paused !important; }
+.mio:not(.silenzio) .varco { background: none; overflow: visible; } .mio:not(.silenzio) .varco p { padding: .1em .5em .2em; border-radius: 2em; background: var(--giallo); }
+.spinto .varco { translate: 60% 0; rotate: 7deg; opacity: 0; transition: translate .7s ease-in, rotate .7s ease-in, opacity .7s ease-in; }
+@keyframes apre { from { scale: 1 .2; } } @keyframes finisce { to { scale: 0 1; } }
+.volo { left: 0; top: 0; z-index: 7; padding: .1em .5em .2em; border-radius: 2em; background: var(--giallo); color: var(--nero); font: 400 clamp(1.75rem, 2.4vw, 2.5rem)/1 var(--tondi); white-space: nowrap; pointer-events: none; }
+.zitti .nodo:not(.preso), .zitti .faccia:not(.presa) { opacity: .16; }
+[data-passo] .campo.zitti ~ .tu { z-index: 6; }
+.faccia { width: var(--fh); height: var(--fh); margin: calc(var(--fh) / -2) 0 0 calc(var(--fh) / -2); scale: .84; transform-origin: 50% 100%; transition: scale .35s var(--piega), opacity .4s; }
+.faccia.parla { scale: 1.3; z-index: 2; outline: 3px solid var(--bianco); }
+/* La regola del gioco: una fascia bianca, prima in mezzo allo schermo col gioco fermo (.annuncio), poi in cima mentre si gioca. Bianca come il parterre, perché parla a chi visita. Gialla sembrerebbe un pulsante. */
+.regola { --aria: clamp(12px, 1.7svh, 18px); inset: 0 0 auto; z-index: 6; display: grid; place-content: center; min-height: calc(1em + 2 * var(--aria)); padding: var(--aria) var(--bordo) calc(var(--aria) + .08em); background: var(--bianco); color: var(--nero); font: clamp(2rem, 3.2vw, 3.25rem)/1 var(--tondi); text-align: center; text-wrap: balance; opacity: 0; pointer-events: none; }
+.regola.si:not(:empty) { opacity: 1; } .scena:not(.buio) .regola { transition: translate .9s var(--piega), scale .9s var(--piega); }
+.annuncio .regola { translate: 0 calc(50svh - 50%); scale: var(--annuncio, 1); animation: nasce .45s var(--piega); } .annuncio[data-passo] .campo { pointer-events: none; }
+.annuncio[data-passo="1"] .tu { opacity: 0; pointer-events: none; } /* qui si preme una conversazione, e la fascia in mezzo coprirebbe il pulsante */
+ .regola b { font-weight: 400; animation: cambia .45s var(--piega); }
+@keyframes nasce { from { scale: 1 .3; opacity: 0; } }
+@keyframes cambia { from { translate: 0 .5em; opacity: 0; } }
+
+/* I cartelli: una frase per volta, da sola, poi uno stacco. Una misura sola per tutte le righe, che si leggono con uno sguardo. Si muovono solo posizione, misura e trasparenza, che il telefono fa senza ridisegnare. */
+.cartello { inset: 0; z-index: 9; display: grid; align-content: center; overflow: hidden; background: var(--nero); color: var(--bianco); font-family: var(--quadri); cursor: pointer; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .16s, visibility 0s .16s; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.cartello.su { opacity: 1; visibility: visible; pointer-events: auto; transition: none; } /* appena scende lascia passare i tocchi, anche mentre svanisce */
+.cartello.tuo { background: var(--giallo); color: var(--nero); font-family: var(--tondi); }
+.cartello > div { padding: 0 var(--bordo); text-align: center; will-change: transform; animation: carrello 6s linear both; }
+.cartello b { display: block; max-width: 11em; margin: 0 auto; font-weight: 400; font-size: clamp(3.25rem, 7.4vw, 8rem); line-height: .98; text-wrap: balance; animation: scorre .5s var(--piega) both; }
+@keyframes carrello { to { transform: scale(1.06); } }
+@keyframes scorre { from { transform: translateY(.25em); opacity: 0; } }
+.scena:is(.annuncio, :not(.buio)) :is(.campo, .scambio) { animation: stacco 1s var(--piega); }
+@keyframes stacco { from { scale: 1.09; } }
+.letto { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Chi visita grida: la parola parte dal pulsante e passa dietro la conversazione, che va avanti. */
+.urla { inset: 0; pointer-events: none; overflow: hidden; }
+.urla b { position: absolute; left: 50%; top: 87.5%; translate: -50% -50%; color: var(--giallo); font: 400 calc(6vw + var(--k) * 7vw)/.8 var(--tondi); white-space: nowrap; opacity: 0; }
+
+/* Il forum che va avanti: uno scambio per volta, e chi lo ha scritto si aggiunge alla fila in alto. */
+.muro { left: 50%; top: 20svh; translate: -50% 0; width: 88vw; --q: min(3.1vw, 5svh); display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; opacity: 0; transition: opacity .4s; pointer-events: none; }
+:is([data-passo="2"], [data-passo="5"]) .muro { opacity: 1; transition: opacity .5s .25s; }
+[data-passo="5"] .muro { --q: min(3.8vw, 6.4svh); top: 15svh; animation: esce .7s; }
+.muro img { width: var(--q); height: var(--q); }
+.muro .nuovo { animation: arriva 1.4s var(--piega); }
+@keyframes arriva { from { scale: 2.6; opacity: 0; outline: 6px solid var(--giallo); } 60% { outline: 6px solid var(--giallo); } to { outline: 0 solid transparent; } }
+.scambio { left: 50%; top: 27svh; bottom: 25svh; translate: -50% 0; width: min(56rem, 100vw - 2 * var(--bordo)); display: grid; align-content: center; opacity: 0; transition: opacity .4s; pointer-events: none; }
+[data-passo="2"] .scambio { opacity: 1; }
+.scambio > div { background: var(--fondo); color: var(--corpo); border-radius: 6px; overflow: hidden; font: 1.25rem/1.4 var(--forum); }
+.scambio h2 { padding: 10px 16px 11px; background: var(--barra); color: #fff; font: 700 1.375rem/1.2 var(--stretto); font-stretch: 80%; }
+.scambio ol { list-style: none; padding: 12px 12px 2px; }
+.riga { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 14px; margin-bottom: 10px; padding: 9px 16px 10px 9px; background: var(--riq); border-radius: 5px; animation: sale .7s var(--piega); }
+.riga img { width: 72px; height: 72px; grid-row: span 2; }
+.riga .nome { font-size: 1.1875rem; color: var(--blu); }
+.attesa { display: flex; gap: 7px; padding-top: 12px; } .attesa i { width: 9px; height: 9px; background: var(--muto); animation: pensa .9s infinite alternate; } .attesa i:nth-child(2) { animation-delay: .3s; } .attesa i:nth-child(3) { animation-delay: .6s; }
+@keyframes pensa { from { opacity: .15; } }
+@keyframes sale { from { translate: 0 30px; opacity: 0; } }
+
+/* La teoria e la domanda: le persone, cerchi gialli, diventano quadrati spenti; poi i quadrati si accendono, e sono gli agenti. */
+.teoria { inset: 5svh var(--bordo) auto; height: 38svh; display: grid; align-content: center; gap: clamp(14px, 2.6svh, 26px); text-align: center; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.teoria.si { opacity: 1; transition: opacity .9s .3s; }
+.teoria h2 { max-width: 19em; margin: auto; font: clamp(1.875rem, 4.1vw, 4.5rem)/.92 var(--quadri); }
+.teoria p { color: var(--giallo); font: clamp(1.5rem, 2.4vw, 2.75rem)/1 var(--tondi); text-wrap: balance; }
+.specie { --k: min(8svh, 7vw); left: 50%; top: 45svh; translate: -50% 0; display: grid; grid-template-columns: repeat(10, var(--k)); gap: calc(var(--k) * .11); opacity: 0; transition: opacity .4s; pointer-events: none; }
+:is([data-passo="3"], [data-passo="4"]) .specie { opacity: 1; }
+.specie i { width: var(--k); height: var(--k); overflow: hidden; background: var(--giallo); border-radius: 50%; scale: .82; transition: border-radius .35s, background-color .35s, scale .5s var(--piega); }
+.specie img { width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
+.specie .vuota { border-radius: 0; background: #2b2d32; scale: .7; }
+.specie .volto { border-radius: 0; background: #2b2d32; scale: 1; } .specie .volto img { opacity: 1; }
+
+/* Che cos'è: gli agenti da una parte, chi visita dall'altra. */
+.esperimento { inset: 0 var(--bordo) var(--suolo); display: grid; align-content: center; gap: clamp(28px, 8svh, 80px); text-align: center; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.esperimento.si { opacity: 1; transition: opacity .9s .3s; }
+.esperimento h2 { max-width: 21em; margin: auto; font: clamp(1.875rem, 3.7vw, 4rem)/.94 var(--quadri); }
+.esperimento > div { display: grid; grid-template-columns: repeat(2, minmax(0, 27rem)); justify-content: center; gap: clamp(24px, 6vw, 100px); }
+.segno { height: min(7rem, 14svh); margin-bottom: 18px; display: flex; justify-content: center; gap: 6px; }
+.segno img { height: 100%; }
+.segno b { height: 100%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--giallo); color: var(--nero); font: 2.75rem/1 var(--tondi); padding-bottom: .1em; }
+.esperimento p { font: 1.375rem/1.4 var(--testo); text-wrap: balance; }
+
+.sotto { inset: calc(15svh + min(8.4vw, 14svh) + 44px) var(--bordo) var(--suolo); text-align: center; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.sotto.si, .tre.si { opacity: 1; transition: opacity .9s .3s; }
+.sotto h1, .tre h2 { font: clamp(2rem, 4.1vw, 4.5rem)/.92 var(--quadri); max-width: 18em; margin: auto; }
+.sotto p { margin-top: 18px; color: var(--giallo); font: clamp(1.625rem, 2.4vw, 2.75rem)/1 var(--tondi); }
+
+/* Tre si presentano, con le parole del loro profilo. */
+.tre { inset: 0 var(--bordo) var(--suolo); display: grid; align-content: center; gap: clamp(24px, 6svh, 60px); text-align: center; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.tre > div { display: grid; grid-template-columns: repeat(3, minmax(0, 20rem)); justify-content: center; gap: clamp(20px, 4vw, 64px); }
+.tre img { width: min(12rem, 22svh); margin: 0 auto 14px; }
+.nome { font: 700 1.625rem/1.2 var(--stretto); font-stretch: 80%; }
+.tre .chi { margin-top: 4px; font: 1.0625rem/1.35 var(--forum); color: #b9bfc7; text-wrap: balance; }
+.tre .vita { margin-top: 8px; min-height: 5.6em; font: 1.1875rem/1.4 var(--forum); text-wrap: pretty; }
+.tre .perche { color: var(--giallo); font: clamp(1.625rem, 2.4vw, 2.75rem)/1 var(--tondi); }
+.carta { animation: esce 1s; } .volta { animation: volta .7s; }
+@keyframes volta { from { transform: rotateY(90deg); } }
+
+/* La discussione, con l'aspetto che ha nel forum. */
+.filo { inset: 0 var(--bordo) var(--suolo); display: grid; grid-template-rows: auto minmax(0, 1fr); justify-items: center; opacity: 0; translate: 0 6svh; transition: opacity .5s, translate .9s var(--piega), transform 1s var(--piega); pointer-events: none; }
+.racconto .filo { opacity: 1; translate: 0 0; }
+.dice { display: grid; align-items: center; width: 100%; max-width: 62rem; min-height: calc(2 * .94em + 5svh); padding: 2.5svh 0; text-align: center; text-wrap: balance; font: clamp(1.75rem, 3.1vw, 3.25rem)/.94 var(--quadri); }
+.finestra { width: 100%; max-width: 62rem; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--fondo); color: var(--corpo); font: 1.25rem/1.5 var(--forum); border-radius: 6px 6px 0 0; overflow: hidden; }
+.testa { background: var(--barra); color: #fff; padding: 12px 18px 13px; }
+.testa small { display: block; font: 1rem/1.3 var(--forum); color: #d5dfec; }
+.testa h2 { font: 700 1.5rem/1.2 var(--stretto); font-stretch: 80%; text-wrap: pretty; }
+.vista { position: relative; overflow: hidden; }
+.vista ol { position: absolute; inset: 0 0 auto; padding: 0 18px; list-style: none; transition: transform 1.1s var(--piega); }
+.post { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; padding-bottom: 22px; opacity: 0; transition: opacity .5s; }
+.post.uscito { opacity: .42; } .post.ora { opacity: 1; }
+.autore img { width: 168px; height: 168px; }
+.autore .nome { margin-top: 8px; font-size: 1.3125rem; color: var(--blu); overflow-wrap: anywhere; }
+.corpo { position: relative; align-self: start; background: var(--riq); border-radius: 5px; padding: 0 18px 16px; }
+.corpo::before { content: ""; position: absolute; left: -9px; top: 18px; border: 9px solid transparent; border-right-color: var(--riq); border-left: 0; }
+.quando { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 12px; padding: 11px 0 10px; border-bottom: 1px solid var(--filo); color: var(--muto); font-size: 1rem; line-height: 1.3; }
+.quando .chi { color: var(--blu); font-size: 1.0625rem; font-weight: 600; } .quando span { flex: none; }
+.cita { margin-bottom: 12px; padding: 7px 12px; background: var(--alt); border-left: 3px solid var(--acc); border-radius: 0 4px 4px 0; font-size: 1.0625rem; line-height: 1.4; }
+.cita b { font-weight: 700; }
+.corpo .detto + .detto { margin-top: .8em; }
+.detto { animation: esce .9s; } .detto.poi { display: none; }
+@keyframes esce { from { opacity: 0; } }
+
+/* Una conversazione sola, fra tante. */
+.tutte { inset: 22svh var(--bordo) calc(var(--suolo) + 3svh); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.largo .tutte { opacity: 1; transition: opacity .9s .35s; }
+.cella { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-content: center; gap: 0 14px; min-height: 0; padding: 10px 16px 10px 12px; background: var(--riq); color: var(--corpo); border-radius: 5px; }
+.cella img { width: 84px; height: 84px; grid-row: span 2; align-self: center; }
+.cella .detta { font: 1.125rem/1.35 var(--forum); }
+.cella .dove { align-self: end; margin-bottom: 3px; color: var(--blu); font: 700 1rem/1.2 var(--stretto); font-stretch: 80%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cella.mia { outline: 4px solid var(--giallo); }
+#sola { font-size: clamp(2.5rem, 5.4vw, 6rem); inset-block-start: 6svh; }
+.rete .tutte { opacity: 0; transition: opacity .3s; }
+.finale { inset: 0 var(--bordo) var(--suolo); display: grid; align-content: center; gap: 4svh; text-align: center; opacity: 0; transition: opacity .8s; pointer-events: none; }
+.finale.si { opacity: 1; }
+.finale h2 { font: min(17vw, 27svh)/.78 var(--tondi); }
+.finale p { font: clamp(1.625rem, 2.9vw, 3.25rem)/.95 var(--quadri); text-wrap: balance; }
+
+/* I rapporti fra gli agenti: chi si piace si avvicina, chi litiga si allontana. A lato, che cosa è successo e perché. */
+.grafo { --n: clamp(40px, 6.6svh, 60px); inset: 5svh var(--bordo) calc(var(--suolo) + 2.5svh); display: grid; grid-template: auto minmax(0, 1fr) auto auto minmax(0, 1fr) / minmax(0, 1fr) min(25rem, 32vw); gap: 0 clamp(20px, 3vw, 52px); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.rete .grafo { opacity: 1; transition: opacity .8s .25s; } .domanda .grafo { opacity: .14; transition-delay: 0s; }
+.grafo h2 { grid-column: 1 / -1; max-width: 24em; margin: 0 auto 2svh; text-align: center; font: clamp(1.75rem, 3.7vw, 4rem)/.92 var(--quadri); }
+.pianta { position: relative; grid-row: 2 / -1; } .pianta canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pianta img { position: absolute; left: calc(var(--n) / -2); top: calc(var(--n) / -2); width: var(--n); height: var(--n); transition: opacity .4s, scale .4s var(--piega); }
+.pianta.fuoco img { opacity: .6; } .pianta.fuoco .qui { opacity: 1; scale: 1.45; z-index: 2; outline: 3px solid var(--bianco); }
+.fatto { grid-area: 3 / 2; background: var(--fondo); color: var(--corpo); border-radius: 6px; overflow: hidden; font: 1.1875rem/1.4 var(--forum); }
+.fatto .ora { padding: 9px 16px 10px; background: var(--barra); color: #fff; font: 700 1.125rem/1.2 var(--stretto); font-stretch: 80%; }
+.fatto > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px 10px; align-content: start; margin: 10px; padding: 12px 14px 14px; min-height: 16rem; background: var(--riq); border-radius: 5px; }
+.fatto > div.cambia { animation: sale .7s var(--piega); }
+.fatto img { width: 76px; height: 76px; } .fatto .testo { grid-column: 1 / -1; }
+.fatto .che { color: var(--blu); font: 700 1.5rem/1.15 var(--stretto); font-stretch: 80%; margin-bottom: 8px; text-wrap: balance; overflow-wrap: anywhere; }
+.legenda { grid-area: 4 / 2; display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; color: #b9bfc7; font: 1.0625rem/1.3 var(--forum); }
+.legenda p { display: flex; align-items: center; gap: 9px; } .legenda svg { width: 38px; height: 12px; fill: none; stroke: var(--bianco); stroke-width: 3; } .legenda p + p svg { stroke: var(--lite); }
+
+/* La fine: tre strade di pari peso, da bordo a bordo. Il nero è la stanza degli agenti, il giallo è di chi visita, il bianco è di chi l'ha fatto. Sotto, i due testi. */
+.uscite { min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: clamp(20px, 4.5svh, 48px); padding-block: clamp(28px, 7svh, 72px) clamp(24px, 5svh, 52px); }
+.saluto { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.25rem clamp(32px, 6vw, 104px); align-items: end; padding-inline: var(--bordo); }
+.uscite h2 { font: clamp(2.75rem, min(6.6vw, 13svh), 7.5rem)/.86 var(--tondi); } .saluto p { max-width: 30em; }
+.strade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 3px solid var(--nero); }
+.strade.due { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.strada { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(12px, 2.2svh, 22px); align-content: start; padding: clamp(20px, 3.6svh, 40px) clamp(18px, 2.4vw, 40px); color: var(--nero); text-decoration: none; }
+.strada:first-child { padding-left: var(--bordo); } .strada:last-child { padding-right: var(--bordo); }
+.strada b, .strada h3 { font: clamp(2.5rem, min(5vw, 10svh), 5.75rem)/.84 var(--tondi); text-wrap: balance; } .strada h3, .testi h3 { margin: 0; }
+.strada svg { align-self: end; width: clamp(44px, 4.4vw, 72px); height: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 4; transition: translate .35s var(--piega); } a.strada:hover svg { translate: 14px 0; }
+.guarda { background: var(--nero); color: var(--bianco); } .guarda b { font-family: var(--quadri); }
+.iscriviti { background: var(--giallo); }
+a.strada:focus-visible { outline-offset: -10px; }
+.strada:not(a) a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .14em; } .strada a:hover, .testi a:hover { text-decoration-thickness: 4px; }
+.strada p { font-size: 1.125rem; line-height: 1.42; }
+.strada ul { align-self: end; display: flex; flex-wrap: wrap; gap: 0 1.1em; margin: 0; padding: 0; list-style: none; font: clamp(1.625rem, 2.3vw, 2.375rem)/1 var(--tondi); } .strada li a { display: inline-flex; align-items: center; min-height: 48px; }
+.testi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: baseline; }
+.testi > * { padding-inline: clamp(18px, 2.4vw, 40px); } .testi > :first-child { padding-left: var(--bordo); } .testi > :last-child { padding-right: var(--bordo); }
+.testi h3 { font: 400 1.125rem/1.4 var(--testo); } .testi p { font-size: 1.125rem; line-height: 1.4; } .testi a { display: block; width: fit-content; padding-block: 6px; color: inherit; font: clamp(1.75rem, 2.5vw, 2.625rem)/1 var(--tondi); text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.ferma { background: #dcdedf; color: var(--piano); }
+
+/* Si entra da qui: tre campi, due caselle, un pulsante. Le regole vengono dall'iscrizione vera (server/modulo). */
+.entra { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); gap: 5svh clamp(32px, 7vw, 120px); align-content: center; align-items: center; padding: 7svh var(--bordo); }
+.entra h2 { font: clamp(2.75rem, 6.6vw, 7.5rem)/.86 var(--tondi); }
+.invito p { max-width: 30em; margin-top: 3.5svh; font-size: 1.375rem; line-height: 1.45; }
+.entra form { display: grid; gap: 14px; font: 1.0625rem/1.4 var(--forum); }
+.campo-form > label { display: block; margin-bottom: 4px; font: 1.625rem/1 var(--tondi); }
+.campo-form input { width: 100%; height: 54px; padding: 0 14px; color: inherit; font: 1.1875rem/1.2 var(--forum); border: 3px solid var(--nero); border-radius: 0; background: #fff; -webkit-appearance: none; appearance: none; }
+.entra input::placeholder { color: #666a70; opacity: 1; }
+.entra input:focus-visible { outline: 4px solid var(--giallo); outline-offset: 0; }
+.chiave { position: relative; } .chiave input { padding-right: 104px; } .chiave button { position: absolute; right: 3px; top: 3px; height: 48px; padding: 0 14px; border: 0; background: none; color: inherit; font: 1rem/1 var(--forum); text-decoration: underline; cursor: pointer; }
+.casella { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 5px 0; cursor: pointer; } .casella input { width: 28px; height: 28px; margin: 0; accent-color: var(--nero); }
+.errore { grid-column: 1 / -1; margin-top: 4px; color: #a8160c; font-weight: 600; } .errore:empty { display: none; } [aria-invalid="true"] { border-color: #a8160c !important; }
+.parti { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+.parti button { width: 112px; height: 112px; border: 0; border-radius: 50%; background: var(--giallo); color: var(--nero); font: 2.25rem/1 var(--tondi); padding-bottom: .1em; cursor: pointer; transition: scale .2s; } .parti button:hover { scale: 1.04; } .parti button:active { scale: .96; }
+.timbro:empty { display: none; }
+[aria-busy="true"] { opacity: .6; } .entra :disabled { opacity: .5; cursor: default; }
+.esito { font: 1.75rem/1.1 var(--tondi); } .esito:empty { display: none; }
+.prima { font-size: 1rem; } .prima a { color: inherit; text-underline-offset: 3px; }
+.fondo { display: grid; gap: 1rem; padding: 0 var(--bordo) 6svh; } .nota { max-width: 62ch; color: var(--piano); font-size: 1rem; }
+
+/* La svolta: che cosa hanno appena fatto. */
+.svolta { inset: 0 var(--bordo) var(--suolo); display: grid; place-items: center; text-align: center; font: clamp(2.75rem, 6.4vw, 7rem)/.9 var(--quadri); text-wrap: balance; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.svolta.si { opacity: 1; transition: opacity 1.1s .4s; }
+
+@media (min-width: 860px) { .scena { --annuncio: 1.35; } [data-passo="1"] .tu { --d: calc(min(23svh, 16vw) * var(--resta, 1)); } }
+@media (max-width: 859px) {
+	:root { --suolo: 104px; }
+	.terra { gap: 8px; } .terra i { width: 28px; }
+	.muro, [data-passo="5"] .muro { --q: min(7.6vw, 4.2svh); top: 15.5svh; gap: 4px; width: calc(10 * (var(--q) + 4px) - 4px); } [data-passo="5"] .muro { top: 11svh; }
+	.sotto { inset-block-start: calc(11svh + 4 * (min(7.6vw, 4.2svh) + 4px) + 28px); }
+	[data-passo="2"] .muro { top: max(12svh, 100px); } [data-passo="2"] .regola { min-height: calc(1em + 2 * var(--aria)); } .scambio { top: 20svh; bottom: 20svh; } [data-passo="1"] .tu { --cy: 91.5%; } [data-passo="2"] .tu { --cy: 90%; --d: calc(min(14svh, 32vw) * var(--urlo, 1)); } .urla b { font-size: calc(14vw + var(--k) * 9vw); } .scambio > div { font-size: 1rem; } .scambio h2 { padding: 8px 12px 9px; font-size: 1.125rem; } .scambio ol { padding: 8px 8px 1px; }
+	.faccia.parla { scale: 1; } /* più grande coprirebbe l'ultima riga della conversazione sopra */
+	.nodo { font-size: 1rem; line-height: 1.32; } .nodo h2 { padding: 6px 11px 7px; font-size: 1rem; } .nodo > div { margin: 5px; padding: 4px 9px 6px; } .nodo .nome { font-size: 1rem; }
+	.regola { min-height: calc(2em + 2 * var(--aria)); }
+	.riga { grid-template-columns: 56px minmax(0, 1fr); gap: 0 10px; padding: 7px 10px 8px 7px; margin-bottom: 7px; } .riga img { width: 56px; height: 56px; } .riga .nome { font-size: 1.0625rem; }
+	.esperimento > div { grid-template-columns: minmax(0, 1fr); gap: 26px; } .segno { height: 68px; margin-bottom: 10px; } .segno b { font-size: 1.875rem; } .esperimento p { font-size: 1.125rem; }
+	.tre > div { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+	.tre figure { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-content: center; text-align: left; } .tre { gap: 16px; } .tre h2 { font-size: 1.75rem; } .tre .perche { font-size: 1.5rem; } .tre .vita { font-size: 1rem; line-height: 1.32; margin-top: 4px; min-height: 5.3em; }
+	.tre img { width: 84px; margin: 0; grid-row: span 3; } .tre figure { grid-template-columns: 84px minmax(0, 1fr); } .tre .nome { font-size: 1.25rem; } .tre .chi { font-size: .9375rem; line-height: 1.25; margin-top: 0; }
+	.finestra { font-size: 1rem; line-height: 1.42; } .testa { padding: 9px 12px 10px; } .testa small { font-size: .875rem; } .testa h2 { font-size: 1.1875rem; }
+	.vista ol { padding: 0 10px; }
+	.post { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 14px; }
+	.autore { position: relative; background: #dce2ea; border-radius: 5px 5px 0 0; padding: 8px 10px 0 92px; height: 36px; }
+	.autore img { position: absolute; z-index: 1; left: 10px; top: 10px; width: 72px; height: 72px; } .autore .nome { margin: 0; font-size: 1.1875rem; }
+	.corpo { border-radius: 0 0 5px 5px; } .corpo::before { display: none; }
+	.corpo { padding: 0 12px 12px; }
+	.quando { margin: 0 -12px 10px; padding: 0 10px 8px 92px; min-height: 54px; background: #dce2ea; font-size: .875rem; } .quando span { display: none; } .quando .chi { color: var(--corpo); font-size: .9375rem; font-weight: 400; line-height: 1.3; }
+	 .cita { font-size: .9375rem; padding: 5px 10px; margin-bottom: 9px; }
+	.tutte { grid-template-columns: minmax(0, 1fr); inset-block-start: 16svh; gap: 7px; }
+	.cella { grid-template-columns: 64px minmax(0, 1fr); gap: 0 11px; padding: 3px 12px 3px 9px; } .cella img { width: 64px; height: 64px; } .cella .dove { margin-bottom: 1px; font-size: .9375rem; } .cella .detta { font-size: 1rem; line-height: 1.2; }
+	#sola { inset-block-start: 3svh; font-size: 2.375rem; }
+	.finale h2 { font-size: 22vw; }
+	.specie { --k: min(9.4vw, 5.6svh); grid-template-columns: repeat(8, var(--k)); top: 47svh; } .teoria { height: 40svh; }
+	.grafo { --n: clamp(28px, 4.2svh, 36px); inset-block: 3svh calc(var(--suolo) + 10px); grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); } .grafo h2 { margin-bottom: 6px; }
+	.pianta { grid-row: 2; } .legenda { grid-area: 3 / 1; margin: 4px 0 6px; font-size: .9375rem; gap: 4px 16px; justify-content: center; } .legenda svg { width: 28px; }
+	.fatto { grid-area: 4 / 1; font-size: 1rem; line-height: 1.32; } .fatto .ora { padding: 6px 12px 7px; font-size: 1rem; } .fatto > div { grid-template-columns: 48px minmax(0, 1fr); grid-template-rows: 48px 48px; gap: 4px 12px; margin: 6px; padding: 8px 10px; min-height: 8.4rem; } .fatto img { width: 48px; height: 48px; } .fatto img + img { grid-area: 2 / 1; }
+	.fatto .testo { grid-area: 1 / 2 / span 3; } .fatto .che { font-size: 1.1875rem; margin-bottom: 4px; }
+	.entra { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px var(--bordo) 36px; } .entra h2 { font-size: 2.625rem; } .invito { display: contents; } .invito p { margin: 0 0 6px; font-size: 1.125rem; line-height: 1.35; } .entra form { gap: 10px; } .campo-form input { height: 50px; } .chiave button { height: 44px; } .casella { padding: 4px 0; } .parti button { width: 104px; height: 104px; }
+}
+@media (max-width: 859px) {
+	.uscite { gap: 20px; padding-block: 28px 24px; } .saluto { grid-template-columns: minmax(0, 1fr); gap: 12px; } .saluto p { font-size: 1.125rem; line-height: 1.35; } .uscite h2 { font-size: 2.875rem; }
+	.strade, .strade.due, .testi { grid-template-columns: minmax(0, 1fr); } .strada, .testi > * { padding-inline: var(--bordo) !important; }
+	.strada { grid-template-rows: none; gap: 8px; padding-block: 20px 22px; } .strada b, .strada h3 { font-size: 2.875rem; } a.strada { grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; } a.strada b { grid-column: 1 / -1; } .strada svg { width: 44px; margin-bottom: .3em; }
+	.strada ul { font-size: 1.75rem; } .testi { gap: 6px; } .testi a { font-size: 1.875rem; }
+}
+@media (max-width: 859px) and (max-height: 720px) {
+	.scambio { top: 19svh; } .scambio > div { font-size: .9375rem; line-height: 1.3; } .riga { grid-template-columns: 44px minmax(0, 1fr); margin-bottom: 5px; padding-block: 5px 6px; } .riga img { width: 44px; height: 44px; }
+	.carta:nth-child(3), .testa small { display: none; } .testa h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.finestra { grid-template-columns: minmax(0, 1fr); font-size: .9375rem; line-height: 1.36; } .cella .detta { font-size: .9375rem; line-height: 1.15; }
+}
+@media (min-width: 860px) and (max-width: 1199px) { .cella { grid-template-columns: 56px minmax(0, 1fr); gap: 0 10px; padding: 6px 12px 6px 10px; } .cella img { width: 56px; height: 56px; } .cella .detta { font-size: 1rem; line-height: 1.22; } }
+@media (max-width: 859px) and (max-height: 810px) { .cella:last-child:not(.mia) { display: none; } } /* quattro schede invece di cinque: il testo ci sta intero */
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; } }

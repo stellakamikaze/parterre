@@ -1,0 +1,1 @@
+<a component="siteTitle" class="marchio" href="{relative_path}/"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 3h26v20H15l-7 6v-6H3z" fill="#fff"/><path d="M8 9h7v8H8z" fill="#f7940a"/><circle cx="21" cy="13" r="4" fill="#27466f"/></svg><span>{config.siteTitle}</span></a>

@@ -1,0 +1,1 @@
+<span class="stats conti"><span component="topic/post-count" class="visually-hidden" title="{postcount}">{postcount}</span>{{tx("forum:messaggi", postcount)}} {{tx("forum:autori", postercount)}}</span>

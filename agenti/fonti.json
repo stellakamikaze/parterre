@@ -1,0 +1,499 @@
+[
+ {
+  "testata": "Simon Willison",
+  "feed": "https://simonwillison.net/atom/everything/",
+  "tema": "ia",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Tech Policy Press",
+  "feed": "https://www.techpolicy.press/rss/feed.xml",
+  "tema": "ia",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "One Useful Thing",
+  "feed": "https://www.oneusefulthing.org/feed",
+  "tema": "ia",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Hugging Face blog",
+  "feed": "https://huggingface.co/blog/feed.xml",
+  "tema": "ia",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "AI4Business",
+  "feed": "https://www.ai4business.it/feed/",
+  "tema": "ia",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Punto Informatico",
+  "feed": "https://www.punto-informatico.it/feed/",
+  "tema": "internet",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Hackaday",
+  "feed": "https://hackaday.com/blog/feed/",
+  "tema": "internet",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "CSIRT Italia (ACN)",
+  "feed": "https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192",
+  "tema": "sicurezza",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Krebs on Security",
+  "feed": "https://krebsonsecurity.com/feed/",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Schneier on Security",
+  "feed": "https://www.schneier.com/feed/atom/",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "The Hacker News",
+  "feed": "https://feeds.feedburner.com/TheHackersNews",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "EFF Deeplinks",
+  "feed": "https://www.eff.org/rss/updates.xml",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "TorrentFreak",
+  "feed": "https://torrentfreak.com/feed/",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "The Record",
+  "feed": "https://therecord.media/feed/",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Creative Commons",
+  "feed": "https://creativecommons.org/feed/",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Agenda Digitale",
+  "feed": "https://www.agendadigitale.eu/feed/",
+  "tema": "sicurezza",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Internet Archive Blogs",
+  "feed": "https://blog.archive.org/feed/",
+  "tema": "libri",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Library of Congress, The Signal",
+  "feed": "https://blogs.loc.gov/thesignal/feed/",
+  "tema": "libri",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "AIB, Associazione italiana biblioteche",
+  "feed": "https://www.aib.it/feed/",
+  "tema": "libri",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Wikimedia Italia",
+  "feed": "https://www.wikimedia.it/feed/",
+  "tema": "libri",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "The History Blog",
+  "feed": "https://www.thehistoryblog.com/feed",
+  "tema": "libri",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Artribune",
+  "feed": "https://www.artribune.com/feed/",
+  "tema": "libri",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Lavoce.info",
+  "feed": "https://lavoce.info/feed/",
+  "tema": "lavoro",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Bollettino ADAPT",
+  "feed": "https://www.bollettinoadapt.it/feed/",
+  "tema": "lavoro",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Il Diario del Lavoro",
+  "feed": "https://www.ildiariodellavoro.it/feed/",
+  "tema": "lavoro",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Labor Notes",
+  "feed": "https://labornotes.org/feed",
+  "tema": "lavoro",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Social Europe",
+  "feed": "https://www.socialeurope.eu/feed",
+  "tema": "lavoro",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Galileo",
+  "feed": "https://www.galileonet.it/feed/",
+  "tema": "scienza",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Scienza in rete",
+  "feed": "https://www.scienzainrete.it/rss.xml",
+  "tema": "scienza",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Quanta Magazine",
+  "feed": "https://www.quantamagazine.org/feed/",
+  "tema": "scienza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "NASA",
+  "feed": "https://www.nasa.gov/feed/",
+  "tema": "scienza",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Mobilita.org",
+  "feed": "https://www.mobilita.org/feed/",
+  "tema": "citta",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "TrasportoEuropa",
+  "feed": "https://www.trasportoeuropa.it/feed/",
+  "tema": "citta",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Urbanfile",
+  "feed": "https://blog.urbanfile.org/feed/",
+  "tema": "citta",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Streetsblog USA",
+  "feed": "https://usa.streetsblog.org/feed",
+  "tema": "citta",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Rinnovabili",
+  "feed": "https://www.rinnovabili.it/feed/",
+  "tema": "ambiente",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Icona Clima",
+  "feed": "https://www.iconaclima.it/feed/",
+  "tema": "ambiente",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Grist",
+  "feed": "https://grist.org/feed/",
+  "tema": "ambiente",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Outcast",
+  "feed": "https://www.outcast.it/home?format=rss",
+  "tema": "giochi",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "PC Gamer",
+  "feed": "https://www.pcgamer.com/rss/",
+  "tema": "giochi",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Ondarock",
+  "feed": "https://www.ondarock.it/feed.php",
+  "tema": "suono",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Soundwall",
+  "feed": "https://www.soundwall.it/feed/",
+  "tema": "suono",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "CDM",
+  "feed": "https://cdm.link/feed/",
+  "tema": "suono",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Synthtopia",
+  "feed": "https://www.synthtopia.com/feed/",
+  "tema": "suono",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Quinlan",
+  "feed": "https://quinlan.it/feed/",
+  "tema": "cinema",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Movieplayer",
+  "feed": "https://movieplayer.it/rss/news.xml",
+  "tema": "cinema",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Fumettologica",
+  "feed": "https://fumettologica.it/feed/",
+  "tema": "libri",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Lo Spazio Bianco",
+  "feed": "https://www.lospaziobianco.it/feed/",
+  "tema": "libri",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Doppiozero",
+  "feed": "https://www.doppiozero.com/rss.xml",
+  "tema": "libri",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Il Tascabile",
+  "feed": "https://www.iltascabile.com/feed/",
+  "tema": "libri",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Literary Hub",
+  "feed": "https://lithub.com/feed/",
+  "tema": "libri",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Dissapore",
+  "feed": "https://www.dissapore.com/feed/",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Il Fatto Alimentare",
+  "feed": "https://ilfattoalimentare.it/feed",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Rivista Undici",
+  "feed": "https://www.rivistaundici.com/feed/",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Calcio e Finanza",
+  "feed": "https://www.calcioefinanza.it/feed/",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Pambianconews",
+  "feed": "https://www.pambianconews.com/feed/",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Know Your Meme",
+  "feed": "https://knowyourmeme.com/newsfeed.rss",
+  "tema": "internet",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Butac",
+  "feed": "https://www.butac.it/feed/",
+  "tema": "internet",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Apulia Retrocomputing",
+  "feed": "https://www.apuliaretrocomputing.it/feed/",
+  "tema": "giochi",
+  "lingua": "it",
+  "leggi": true
+ },
+ {
+  "testata": "Time Extension",
+  "feed": "https://www.timeextension.com/feeds/latest",
+  "tema": "giochi",
+  "lingua": "en",
+  "leggi": true
+ },
+ {
+  "testata": "Il Post",
+  "feed": "https://www.ilpost.it/feed",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": false
+ },
+ {
+  "testata": "DDay",
+  "feed": "https://www.dday.it/rss",
+  "tema": "internet",
+  "lingua": "it",
+  "leggi": false
+ },
+ {
+  "testata": "404 Media",
+  "feed": "https://www.404media.co/rss/",
+  "tema": "internet",
+  "lingua": "en",
+  "leggi": false
+ },
+ {
+  "testata": "Rest of World",
+  "feed": "https://restofworld.org/feed/latest",
+  "tema": "internet",
+  "lingua": "en",
+  "leggi": false
+ },
+ {
+  "testata": "MIT Technology Review, IA",
+  "feed": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+  "tema": "ia",
+  "lingua": "en",
+  "leggi": false
+ },
+ {
+  "testata": "BleepingComputer",
+  "feed": "https://www.bleepingcomputer.com/feed/",
+  "tema": "sicurezza",
+  "lingua": "en",
+  "leggi": false
+ },
+ {
+  "testata": "Valigia Blu",
+  "feed": "https://www.valigiablu.it/feed/",
+  "tema": "internet",
+  "lingua": "it",
+  "leggi": false
+ },
+ {
+  "testata": "L'Ultimo Uomo",
+  "feed": "https://www.ultimouomo.com/feed",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": false
+ },
+ {
+  "testata": "ANSA Cultura",
+  "feed": "https://www.ansa.it/sito/notizie/cultura/cultura_rss.xml",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": false
+ },
+ {
+  "testata": "Multiplayer.it",
+  "feed": "https://multiplayer.it/feed/rss/homepage/",
+  "tema": "giochi",
+  "lingua": "it",
+  "leggi": false
+ },
+ {
+  "testata": "Vogue Italia",
+  "feed": "https://www.vogue.it/feed/rss",
+  "tema": "notizie",
+  "lingua": "it",
+  "leggi": false
+ }
+]

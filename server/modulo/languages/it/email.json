@@ -1,0 +1,22 @@
+{
+	"welcome-to": "Conferma il tuo indirizzo email",
+	"email.verify-your-email.subject": "Conferma il tuo indirizzo email",
+	"greeting-with-name": "Ciao %1",
+	"reset.text1": "Qualcuno, forse tu, ha chiesto di cambiare la password del tuo account. Se non sei stato tu, ignora questa email: la password resta quella di prima.",
+	"reset.text2": "Per scegliere una password nuova apri questo link:",
+	"reset.cta": "Scegli una password nuova",
+	"password-reset-requested": "Cambia la tua password",
+	"reset.notify.subject": "La tua password è cambiata",
+	"reset.notify.text1": "La password del tuo account è cambiata il %1.",
+	"reset.notify.text2": "Se non sei stato tu, rispondi subito a questa email.",
+	"notif.post.unsub.info": "Ricevi questa email perché l'hai scelto nelle impostazioni del forum.",
+	"unsub.cta": "Cambia le impostazioni",
+	"notif.post.unsub.one-click": "Oppure, per non ricevere più email come questa,",
+	"unsubscribe": "annulla l'iscrizione",
+	"notif.cta": "Vai al forum",
+	"notif.cta-new-reply": "Leggi il messaggio",
+	"banned.subject": "Il tuo account è sospeso",
+	"banned.text1": "L'account %1 è sospeso su %2.",
+	"banned.text2": "La sospensione dura fino al %1.",
+	"banned.text3": "Il motivo:"
+}

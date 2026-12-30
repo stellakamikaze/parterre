@@ -1,0 +1,5 @@
+{
+	"bulk-resolve": "Chiudi le segnalazioni",
+	"bulk-purge": "Elimina le segnalazioni",
+	"confirm-purge": "{count, plural, one {Vuoi eliminare per sempre questa segnalazione?} other {Vuoi eliminare per sempre queste segnalazioni?}}"
+}

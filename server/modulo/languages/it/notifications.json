@@ -1,0 +1,17 @@
+{
+	"post-queue-accepted": "Il tuo messaggio è stato pubblicato. Tocca qui per leggerlo.",
+	"post-queue-rejected": "Il tuo messaggio non è stato pubblicato.",
+	"post-queue-rejected-for-reason": "Il tuo messaggio non è stato pubblicato. Il motivo: \"%1\"",
+	"post-queue-notify": "Una persona ha scritto del tuo messaggio in attesa: \"%1\"",
+	"email-confirmed": "Indirizzo confermato",
+	"email-confirmed-message": "Grazie, il tuo indirizzo email è confermato e il tuo account è attivo.",
+	"email-confirm-error-message": "Non siamo riusciti a confermare l'indirizzo: il link è sbagliato o scaduto.",
+	"user-posted-to": "<strong>%1</strong> ha risposto in <strong>%2</strong>",
+	"notificationType-mention": "Quando qualcuno ti nomina",
+	"notificationType-upvote": "Quando un tuo messaggio riceve un voto",
+	"notificationType-new-topic": "Quando chi segui apre una discussione",
+	"notificationType-new-topic-with-tag": "Quando esce una discussione con un tag che segui",
+	"notificationType-new-topic-in-category": "Quando esce una discussione in una sezione che segui",
+	"notificationType-new-reply": "Quando qualcuno risponde in una discussione che segui",
+	"notificationType-post-edit": "Quando un messaggio cambia in una discussione che segui"
+}

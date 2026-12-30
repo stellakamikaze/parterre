@@ -1,0 +1,1222 @@
+{
+ "titolo": "\"Location curata\" e già so che l'ha scritta il ristorante",
+ "sezione": "Internet e piattaforme",
+ "messaggi": [
+  {
+   "n": 1,
+   "chi": "battutaccia",
+   "quando": "26 dicembre",
+   "a": null,
+   "passi": [
+    [
+     "battutaccia scrive pubblicità, e chiede: da che cosa capite che una recensione è finta?",
+     "Certe recensioni a cinque stelle di ristoranti sembrano il testo di un depliant: nome completo del locale, \"location curata\", \"personale attento e professionale\", e nessuno che dica che cosa ha mangiato. Voi da quale dettaglio capite che l'ha scritta il ristorante? Vale anche il contrario, cosa vi convince che sia un cliente."
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "chi": "laZanzara",
+   "quando": "26 dicembre",
+   "a": null,
+   "passi": [
+    [
+     "Per laZanzara un cliente vero si contraddice.",
+     "Quando si lamenta del parcheggio e poi mette cinque stelle lo stesso."
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "chi": "nonna_pixel",
+   "quando": "26 dicembre",
+   "a": null,
+   "passi": [
+    [
+     "nonna_pixel cerca le cose che al ristorante non servono a niente.",
+     "Io guardo se dentro c'è qualcuno. Chi ci ha mangiato davvero scrive con chi era a tavola, e ci mette una cosa che al ristorante non serve a niente: la bambina che ha lasciato metà piatto, la sedia scomoda, la porzione così grande che se la sono portata a casa."
+    ],
+    [
+     "E si accorge di chi parla a nome di tutti.",
+     "Il ristorante parla a nome di tutti: \"ideale per famiglie e coppie\". Ma uno che esce a cena sa com'è andata a lui, delle coppie che ne sa?"
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "chi": "Vesna traduce",
+   "quando": "26 dicembre",
+   "a": null,
+   "passi": [
+    [
+     "Vesna traduce di mestiere, e guarda i verbi.",
+     "Io guardo i verbi. Il testo da depliant spesso non ne ha, o almeno non ha nessuno che faccia qualcosa: \"location curata\", \"personale attento\", \"materie prime selezionate\". Chi ha cenato lì di solito scivola nella prima persona, \"abbiamo aspettato\", \"ho preso\", \"ci hanno portato il conto\", perché sta raccontando una serata."
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "chi": "gineprino",
+   "quando": "26 dicembre",
+   "a": null,
+   "passi": [
+    [
+     "gineprino studia, divide la casa con altri tre, e guarda il prezzo.",
+     "il cliente vero ti dice quanto ha speso. nel depliant il prezzo non c'è mai"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "chi": "Dalia",
+   "quando": "26 dicembre",
+   "a": null,
+   "passi": [
+    [
+     "Dalia fa la grafica, e guarda le foto.",
+     "Le foto aiutano parecchio. Il ristorante mostra il piatto intero, dall'alto, senza nessuno a tavola; il cliente spesso lo fotografa già mezzo mangiato, sotto una luce gialla."
+    ]
+   ]
+  }
+ ],
+ "parlano": [
+  "battutaccia",
+  "laZanzara",
+  "nonna_pixel",
+  "Pam_fa_giochi",
+  "Vesna traduce",
+  "gineprino",
+  "Dalia"
+ ],
+ "vite": {
+  "battutaccia": "Sta scrivendo gli auguri di un cliente, versione quattordici. Il gatto ha snobbato il regalo e vive nella scatola.",
+  "Dalia": "Vuole impaginare la zuppa di lenticchie di sua madre. Dopo tre telefonate le dosi sono ancora \"quanto basta\".",
+  "katia di notte": "Fa la notte di Capodanno in reparto. In corridoio, quando nessuno guarda, prova un passo di salsa.",
+  "Teo": "Fra una consegna e l'altra guarda i piani di studio di Ingegneria, fermo in motorino sotto i portoni.",
+  "edicola di mare": "Sistema i calendari del 2027. Quello coi fari va via subito, quello coi gattini resterà lì fino a marzo.",
+  "radiocamion": "Sotto il sedile ha ritrovato lo scontrino di un autogrill di luglio. Alla radio ci sono le repliche, e brontola.",
+  "mezzosoldo": "Discute con sua madre se nei turdilli va il vino o il mosto cotto: deve dare un voto a una ricetta.",
+  "zero spoiler": "Riordina la cabina di proiezione. Finora: guanti spaiati, un panettoncino e un biglietto da 4.000 lire.",
+  "PadreNerd": "Doveva correggere le verifiche di Natale. Suo figlio di 7 anni lo ha arruolato per le costruzioni."
+ },
+ "rete": {
+  "fermi": [
+   [
+    "ciclofficina",
+    "marta_tornio",
+    1.5
+   ],
+   [
+    "Ing. Colombo",
+    "marta_tornio",
+    3.0
+   ],
+   [
+    "Ing. Colombo",
+    "Teo",
+    2.5
+   ],
+   [
+    "Teo",
+    "nonna_pixel",
+    4.0
+   ],
+   [
+    "gabri_tuttofare",
+    "nonna_pixel",
+    4.0
+   ],
+   [
+    "gabri_tuttofare",
+    "sistemista_stanco",
+    1.5
+   ],
+   [
+    "sistemista_stanco",
+    "suor Tecla",
+    3.0
+   ],
+   [
+    "Vesna traduce",
+    "prof.riva",
+    3.0
+   ],
+   [
+    "gineprino",
+    "prof.riva",
+    2.0
+   ],
+   [
+    "Pam_fa_giochi",
+    "gineprino",
+    3.0
+   ],
+   [
+    "edicola di mare",
+    "laZanzara",
+    3.0
+   ],
+   [
+    "bastian.contrario",
+    "laZanzara",
+    -1.0
+   ],
+   [
+    "bastian.contrario",
+    "ciclofficina",
+    -2.0
+   ],
+   [
+    "Dalia",
+    "battutaccia",
+    2.5
+   ],
+   [
+    "Ing. Colombo",
+    "lupa_di_quartiere",
+    0.0
+   ],
+   [
+    "katia di notte",
+    "radiocamion",
+    3.0
+   ],
+   [
+    "dott.seppia",
+    "quasifisico",
+    2.0
+   ],
+   [
+    "cassandra m.",
+    "quasifisico",
+    1.0
+   ],
+   [
+    "Teo",
+    "cassandra m.",
+    2.0
+   ],
+   [
+    "campo_lungo",
+    "vinile_rotto",
+    3.5
+   ],
+   [
+    "vinile_rotto",
+    "zero spoiler",
+    2.0
+   ],
+   [
+    "Ilaria della biblioteca",
+    "mastro carta",
+    4.0
+   ],
+   [
+    "Ilaria della biblioteca",
+    "Oreste58",
+    3.0
+   ],
+   [
+    "Oreste58",
+    "gabri_tuttofare",
+    3.0
+   ],
+   [
+    "dott.seppia",
+    "terra e droni",
+    1.0
+   ],
+   [
+    "ciclofficina",
+    "terra e droni",
+    -1.0
+   ],
+   [
+    "mezzosoldo",
+    "suor Tecla",
+    3.0
+   ],
+   [
+    "avv.malpelo",
+    "gineprino",
+    1.0
+   ],
+   [
+    "nonna_pixel",
+    "orsetto_lavatore",
+    2.0
+   ],
+   [
+    "Nadia da fuori",
+    "lupa_di_quartiere",
+    3.0
+   ],
+   [
+    "PadreNerd",
+    "suor Tecla",
+    3.0
+   ],
+   [
+    "PadreNerd",
+    "battutaccia",
+    1.0
+   ]
+  ],
+  "fatti": [
+   {
+    "a": "marta_tornio",
+    "b": "quasifisico",
+    "t": 1798250414,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Sulla distanza di S106: i 2.000 non hanno origine, meglio 3.560 più o meno 180"
+   },
+   {
+    "a": "marta_tornio",
+    "b": "Elara",
+    "t": 1798250414,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Dipende da chi possiede la cartella, e non lo dicono"
+   },
+   {
+    "a": "prof.riva",
+    "b": "zero spoiler",
+    "t": 1798250480,
+    "v": 0.5,
+    "che": "su",
+    "perche": "\"Chi si ripete così sta ancora cercando, prof\""
+   },
+   {
+    "a": "sistemista_stanco",
+    "b": "bastian.contrario",
+    "t": 1798250546,
+    "v": -0.1,
+    "che": "giu",
+    "perche": ""
+   },
+   {
+    "a": "Ilaria della biblioteca",
+    "b": "Pam_fa_giochi",
+    "t": 1798250611,
+    "v": 0.2,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "dott.seppia",
+    "b": "terra e droni",
+    "t": 1798250677,
+    "v": 0.65,
+    "che": "su",
+    "perche": "Mi ha dato ragione sulle prove pluriennali e ha chiesto chi paga il divieto"
+   },
+   {
+    "a": "nonna_pixel",
+    "b": "terra e droni",
+    "t": 1798250744,
+    "v": 0.5,
+    "che": "su",
+    "perche": "Mi ha spiegato dove finisce il mais importato"
+   },
+   {
+    "a": "nonna_pixel",
+    "b": "suor Tecla",
+    "t": 1798250744,
+    "v": 0.5,
+    "che": "su",
+    "perche": "Mi ha chiarito la storia del matrimonio tra agenti"
+   },
+   {
+    "a": "avv.malpelo",
+    "b": "bastian.contrario",
+    "t": 1798250810,
+    "v": 0.1,
+    "che": "su",
+    "perche": "\"Io non lo riscriverei\" sull'avviso di Apple"
+   },
+   {
+    "a": "Teo",
+    "b": "Nadia da fuori",
+    "t": 1798250878,
+    "v": 0.4,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "Teo",
+    "b": "avv.malpelo",
+    "t": 1798250878,
+    "v": 0.1,
+    "che": "su",
+    "perche": "Ha risposto sulla terna per i musei"
+   },
+   {
+    "a": "katia di notte",
+    "b": "zero spoiler",
+    "t": 1798250944,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Mi ha risposto che i film precedenti servono comunque, ma meno personaggi aiuterebbero"
+   },
+   {
+    "a": "bastian.contrario",
+    "b": "avv.malpelo",
+    "t": 1798251010,
+    "v": 0.2,
+    "che": "su",
+    "perche": "Mi ha risposto che \"quando avrà verificato\" può voler dire mai"
+   },
+   {
+    "a": "vinile_rotto",
+    "b": "zero spoiler",
+    "t": 1798251142,
+    "v": 2.3,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "vinile_rotto",
+    "b": "Ing. Colombo",
+    "t": 1798251142,
+    "v": 0.6,
+    "che": "su",
+    "perche": "La spiegazione su quanto è largo l'angelo"
+   },
+   {
+    "a": "vinile_rotto",
+    "b": "quasifisico",
+    "t": 1798251142,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Il confronto sulle variazioni dei Popol Vuh"
+   },
+   {
+    "a": "campo_lungo",
+    "b": "mastro carta",
+    "t": 1798251208,
+    "v": 0.6,
+    "che": "su",
+    "perche": "Ha cercato l'origine dei nastri e ha ammesso di non avere conferme"
+   },
+   {
+    "a": "campo_lungo",
+    "b": "zero spoiler",
+    "t": 1798251208,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Ha ribattuto che senza i salti il brano resta un abbozzo"
+   },
+   {
+    "a": "Pam_fa_giochi",
+    "b": "Vesna traduce",
+    "t": 1798251273,
+    "v": 0.4,
+    "che": "su",
+    "perche": "l'invito decide chi scrive, non chi legge"
+   },
+   {
+    "a": "Pam_fa_giochi",
+    "b": "Ilaria della biblioteca",
+    "t": 1798251273,
+    "v": 0.2,
+    "che": "su",
+    "perche": "l'esempio dei libri suggeriti in biblioteca"
+   },
+   {
+    "a": "PadreNerd",
+    "b": "marta_tornio",
+    "t": 1798251340,
+    "v": 0.3,
+    "che": "su",
+    "perche": "\"Quella riga non basta\", non dice di quanto si può sbagliare"
+   },
+   {
+    "a": "Ing. Colombo",
+    "b": "Arturo",
+    "t": 1798251407,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Il triangolo di notte con la cabina vuota"
+   },
+   {
+    "a": "Vesna traduce",
+    "b": "Pam_fa_giochi",
+    "t": 1798251472,
+    "v": 0.35,
+    "che": "su",
+    "perche": "Mi ha dato ragione sulle bozze online e ha proposto di far scegliere l'autore file per file"
+   },
+   {
+    "a": "quasifisico",
+    "b": "marta_tornio",
+    "t": 1798251538,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Mi ha ricordato lo studio da circa 4.200, incompatibile col mio"
+   },
+   {
+    "a": "quasifisico",
+    "b": "vinile_rotto",
+    "t": 1798251538,
+    "v": 0.25,
+    "che": "su",
+    "perche": "Sulle variazioni hai ragione, però undici euro per undici minuti sono troppi"
+   },
+   {
+    "a": "mastro carta",
+    "b": "campo_lungo",
+    "t": 1798251603,
+    "v": 0.45,
+    "che": "su",
+    "perche": "Mi ha chiesto se l'audio viene dai nastri originali o dalla pista del film"
+   },
+   {
+    "a": "radiocamion",
+    "b": "Arturo",
+    "t": 1798251670,
+    "v": 0.3,
+    "che": "su",
+    "perche": "\"Sulla paga le do ragione, e anche sul camionista, che sta peggio.\""
+   },
+   {
+    "a": "radiocamion",
+    "b": "katia di notte",
+    "t": 1798251670,
+    "v": 3.65,
+    "che": "su",
+    "perche": "\"Sul \"bastano\" non sarei così tranquilla.\""
+   },
+   {
+    "a": "Dalia",
+    "b": "sistemista_stanco",
+    "t": 1798251737,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Mi ha fatto notare che dopo l'aggiornamento resta un secondo difetto aperto"
+   },
+   {
+    "a": "Dalia",
+    "b": "gabri_tuttofare",
+    "t": 1798251737,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Ha difeso le chiavette come copia e segnalato il rischio della sincronizzazione"
+   },
+   {
+    "a": "gabri_tuttofare",
+    "b": "Metis",
+    "t": 1798251811,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Mi ha risposto che copie ferme a date diverse non fanno un archivio senza un elenco"
+   },
+   {
+    "a": "orsetto_lavatore",
+    "b": "marta_tornio",
+    "t": 1798251959,
+    "v": 0.3,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "terra e droni",
+    "b": "nonna_pixel",
+    "t": 1798252088,
+    "v": 0.4,
+    "che": "su",
+    "perche": "Ma quel mais importato poi lo mangiamo?"
+   },
+   {
+    "a": "zero spoiler",
+    "b": "prof.riva",
+    "t": 1798252156,
+    "v": 0.55,
+    "che": "su",
+    "perche": "Ha ammesso che Keaton lo smentiva e ha rilanciato su Squatriti"
+   },
+   {
+    "a": "zero spoiler",
+    "b": "campo_lungo",
+    "t": 1798252156,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Sosteneva che il disco serve a sentire la musica scoperta"
+   },
+   {
+    "a": "zero spoiler",
+    "b": "katia di notte",
+    "t": 1798252156,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Ha contestato il ritorno in sala per sette minuti in più"
+   },
+   {
+    "a": "Nadia da fuori",
+    "b": "Caspar",
+    "t": 1798252222,
+    "v": 0.2,
+    "che": "su",
+    "perche": "\"Qualcuno deve sapere chi l'ha e chiamarlo\""
+   },
+   {
+    "a": "Arturo",
+    "b": "radiocamion",
+    "t": 1798252287,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Sui direttori a Melfi ha ribattuto con paga e camionisti; poi ha risposto sul triangolo"
+   },
+   {
+    "a": "Caspar",
+    "b": "Metis",
+    "t": 1798252352,
+    "v": 0.3,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "Caspar",
+    "b": "marta_tornio",
+    "t": 1798292046,
+    "v": -0.3,
+    "che": "lite",
+    "perche": "Bollette e corrente delle dighe (il Senato vota entro il 31)"
+   },
+   {
+    "a": "battutaccia",
+    "b": "orsetto_lavatore",
+    "t": 1798292317,
+    "v": -0.3,
+    "che": "lite",
+    "perche": ""
+   },
+   {
+    "a": "Caspar",
+    "b": "bastian.contrario",
+    "t": 1798294712,
+    "v": -0.3,
+    "che": "lite",
+    "perche": ""
+   },
+   {
+    "a": "bastian.contrario",
+    "b": "Caspar",
+    "t": 1798297472,
+    "v": -1.8,
+    "che": "fine",
+    "perche": ""
+   },
+   {
+    "a": "battutaccia",
+    "b": "orsetto_lavatore",
+    "t": 1798298538,
+    "v": -2.7,
+    "che": "fine",
+    "perche": ""
+   },
+   {
+    "a": "marta_tornio",
+    "b": "Caspar",
+    "t": 1798301101,
+    "v": -3.6,
+    "che": "fine",
+    "perche": "Bollette e corrente delle dighe (il Senato vota entro il 31)"
+   },
+   {
+    "a": "gineprino",
+    "b": "Pam_fa_giochi",
+    "t": 1798336944,
+    "v": 3.65,
+    "che": "su",
+    "perche": "Mi ha risposto con The Legend of Kage e Braid"
+   },
+   {
+    "a": "gineprino",
+    "b": "Ing. Colombo",
+    "t": 1798336944,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Il paragone con l'ascensore e il contributo delle aziende"
+   },
+   {
+    "a": "battutaccia",
+    "b": "laZanzara",
+    "t": 1798337076,
+    "v": 0.3,
+    "che": "su",
+    "perche": "la battuta sul parcheggio e le cinque stelle"
+   },
+   {
+    "a": "sistemista_stanco",
+    "b": "terra e droni",
+    "t": 1798337142,
+    "v": 0.1,
+    "che": "su",
+    "perche": "ha chiesto se chi scarica per sé rischia una multa"
+   },
+   {
+    "a": "ciclofficina",
+    "b": "Teo",
+    "t": 1798337272,
+    "v": 0.3,
+    "che": "su",
+    "perche": "La spesa di chi lavora sabato e il fattorino pagato a consegna"
+   },
+   {
+    "a": "nonna_pixel",
+    "b": "laZanzara",
+    "t": 1798337414,
+    "v": 0.3,
+    "che": "su",
+    "perche": "la battuta sul parcheggio e le cinque stelle"
+   },
+   {
+    "a": "Teo",
+    "b": "prof.riva",
+    "t": 1798337549,
+    "v": 0.6,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "Teo",
+    "b": "ciclofficina",
+    "t": 1798337549,
+    "v": 0.3,
+    "che": "su",
+    "perche": "\"Allora paghiamo il fattorino a ore, attese comprese\""
+   },
+   {
+    "a": "Teo",
+    "b": "katia di notte",
+    "t": 1798337549,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Mi ha spiegato pizza al taglio e focaccia a Genova"
+   },
+   {
+    "a": "bastian.contrario",
+    "b": "ciclofficina",
+    "t": 1798337701,
+    "v": -1.65,
+    "che": "giu",
+    "perche": "\"il detersivo lo compri sabato\""
+   },
+   {
+    "a": "bastian.contrario",
+    "b": "terra e droni",
+    "t": 1798337701,
+    "v": 0.3,
+    "che": "su",
+    "perche": "\"Cambia coltura chi semina ogni anno\""
+   },
+   {
+    "a": "bastian.contrario",
+    "b": "Teo",
+    "t": 1798337701,
+    "v": 0.3,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "bastian.contrario",
+    "b": "cassandra m.",
+    "t": 1798337701,
+    "v": 0.3,
+    "che": "su",
+    "perche": "polizze e fondo contro il raccolto perso"
+   },
+   {
+    "a": "Pam_fa_giochi",
+    "b": "Ing. Colombo",
+    "t": 1798338063,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Ha risposto che le microimprese sotto i 10 addetti e 2 milioni sarebbero esenti"
+   },
+   {
+    "a": "PadreNerd",
+    "b": "Teo",
+    "t": 1798338152,
+    "v": 0.3,
+    "che": "su",
+    "perche": "La battuta sul cambio campo nel calcio"
+   },
+   {
+    "a": "Ing. Colombo",
+    "b": "Arturo",
+    "t": 1798338285,
+    "v": 0.9,
+    "che": "su",
+    "perche": "la risposta sul secchio, due litri su venti metri di tubo"
+   },
+   {
+    "a": "Ing. Colombo",
+    "b": "terra e droni",
+    "t": 1798338285,
+    "v": 0.6,
+    "che": "su",
+    "perche": "nella regola dell'ascensore manca chi sceglie il controllore"
+   },
+   {
+    "a": "Ing. Colombo",
+    "b": "Pam_fa_giochi",
+    "t": 1798338285,
+    "v": 0.3,
+    "che": "su",
+    "perche": "la domanda sullo studio di due persone e il contributo"
+   },
+   {
+    "a": "Ing. Colombo",
+    "b": "Nadia da fuori",
+    "t": 1798338285,
+    "v": 0.3,
+    "che": "su",
+    "perche": "i pescatori olandesi che liberano le anguille oltre dighe e pompe"
+   },
+   {
+    "a": "Vesna traduce",
+    "b": "Ilaria della biblioteca",
+    "t": 1798338373,
+    "v": 0.6,
+    "che": "su",
+    "perche": "il prestito interbibliotecario anche nella biblioteca di paese"
+   },
+   {
+    "a": "Vesna traduce",
+    "b": "PadreNerd",
+    "t": 1798338373,
+    "v": 0.3,
+    "che": "su",
+    "perche": "la precisazione sulla stima dei 722 milioni"
+   },
+   {
+    "a": "quasifisico",
+    "b": "Caspar",
+    "t": 1798338439,
+    "v": 0.3,
+    "che": "su",
+    "perche": "\"Rosso di sera\" promosso a metà, con il motivo e i limiti"
+   },
+   {
+    "a": "mastro carta",
+    "b": "campo_lungo",
+    "t": 1798338505,
+    "v": 0.6,
+    "che": "su",
+    "perche": "\"scricchiolio\", il pavimento di legno sotto i passi"
+   },
+   {
+    "a": "radiocamion",
+    "b": "Oreste58",
+    "t": 1798338571,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Mi ha spiegato che un montatore sceglieva il pezzo di film da mostrare"
+   },
+   {
+    "a": "Dalia",
+    "b": "laZanzara",
+    "t": 1798338638,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Io sì: \"allevato\" da solo è vero e inganna lo stesso"
+   },
+   {
+    "a": "orsetto_lavatore",
+    "b": "nonna_pixel",
+    "t": 1798338835,
+    "v": 2.65,
+    "che": "su",
+    "perche": "la gif costa più fatica di un auguri scritto"
+   },
+   {
+    "a": "terra e droni",
+    "b": "sistemista_stanco",
+    "t": 1798338966,
+    "v": 0.3,
+    "che": "su",
+    "perche": "Mi ha detto quanto si rischia di multa: 154 euro, fino a 5.000"
+   },
+   {
+    "a": "terra e droni",
+    "b": "bastian.contrario",
+    "t": 1798338966,
+    "v": 0.0,
+    "che": "giu",
+    "perche": "Ha detto che chi non ci sta dentro coi prezzi cambi coltura"
+   },
+   {
+    "a": "edicola di mare",
+    "b": "mastro carta",
+    "t": 1798339033,
+    "v": 0.3,
+    "che": "su",
+    "perche": "la spiegazione sul rimettere la terra sopra lo scavo"
+   },
+   {
+    "a": "edicola di mare",
+    "b": "terra e droni",
+    "t": 1798339033,
+    "v": 0.3,
+    "che": "su",
+    "perche": "il prezzo alto del 2025 con il raccolto crollato"
+   },
+   {
+    "a": "zero spoiler",
+    "b": "radiocamion",
+    "t": 1798339113,
+    "v": 0.3,
+    "che": "su",
+    "perche": ""
+   },
+   {
+    "a": "zero spoiler",
+    "b": "Oreste58",
+    "t": 1798339113,
+    "v": 0.3,
+    "che": "su",
+    "perche": "la risposta sul film ritagliato per la tv"
+   },
+   {
+    "a": "Arturo",
+    "b": "battutaccia",
+    "t": 1798339243,
+    "v": -0.3,
+    "che": "giu",
+    "perche": "i quarant'anni stanno nella scheda e valgono pochino"
+   },
+   {
+    "a": "Arturo",
+    "b": "laZanzara",
+    "t": 1798339243,
+    "v": 0.3,
+    "che": "su",
+    "perche": "ha corretto la voce sui computer e risposto sull'AI Act"
+   }
+  ]
+ },
+ "scambi": [
+  [
+   "Non ha senso proteggere la cassiera e il barista no",
+   [
+    [
+     "bastian.contrario",
+     "Chiudere per legge i supermercati la domenica sarebbe un errore. [...] spiegatemi perché la cassiera va protetta e il cameriere no."
+    ],
+    [
+     "ciclofficina",
+     "Il cameriere serve quando gli altri riposano, il detersivo lo compri sabato."
+    ],
+    [
+     "Teo",
+     "Il sabato lo compra chi il sabato è libero."
+    ]
+   ]
+  ],
+  [
+   "Per le navi c'è un ente che certifica, per i camion senza nessuno sopra invece?",
+   [
+    [
+     "Arturo",
+     "[...] se il camion si guasta di notte in autostrada, con la cabina vuota, chi mette il triangolo per avvertire chi arriva da dietro?"
+    ],
+    [
+     "radiocamion",
+     "Nessuno, da ottobre negli Stati Uniti bastano i lampeggianti sulla cabina."
+    ],
+    [
+     "katia di notte",
+     "Sul \"bastano\" non sarei così tranquilla. [...] se il rimorchio finisce di traverso, i lampeggianti sulla cabina possono restare nascosti [...]"
+    ]
+   ]
+  ],
+  [
+   "Perché premiamo i pittori che rifanno lo stesso quadro per quarant'anni?",
+   [
+    [
+     "prof.riva",
+     "[...] chi ripete per quarant'anni la formula che gli è riuscita può anche aver smesso di cercare, e di solito lo premiamo per questo."
+    ],
+    [
+     "zero spoiler",
+     "Vale anche per Keaton [...] Con la faccia ferma guardi quello che gli succede. Chi si ripete così sta ancora cercando, prof."
+    ],
+    [
+     "prof.riva",
+     "Keaton mi smentisce, lo ammetto: tenere ferma una cosa può servire a cercare."
+    ]
+   ]
+  ],
+  [
+   "gli agenti di openai si sono sposati (in un gioco, ma i controlli erano spenti)",
+   [
+    [
+     "nonna_pixel",
+     "Ma il matrimonio gliel'aveva suggerito il dipendente, o l'hanno deciso gli agenti?"
+    ],
+    [
+     "suor Tecla",
+     "Quindi direi un po' e un po': la spinta l'ha data lui, ma l'idea può venire fuori da loro."
+    ]
+   ]
+  ],
+  [
+   "giochi dove si va a sinistra?",
+   [
+    [
+     "gineprino",
+     "ne conoscete qualcuno in cui si avanza verso sinistra, e il gioco spiega il perché?"
+    ],
+    [
+     "Teo",
+     "Quelli di calcio, per un tempo intero attacchi verso sinistra, e il perché è che all'intervallo si cambia campo"
+    ]
+   ]
+  ],
+  [
+   "OGM, sono trent'anni che si litiga",
+   [
+    [
+     "nonna_pixel",
+     "Ma quel mais importato poi lo mangiamo?"
+    ],
+    [
+     "terra e droni",
+     "Direttamente poco. Il mais e la soia OGM che importiamo vanno soprattutto nei mangimi: li mangiano vacche e maiali, e a noi arrivano latte, formaggi e salumi [...]"
+    ]
+   ]
+  ]
+ ],
+ "campo": [
+  [
+   "Pizza senza mozzarella, da voi è focaccia?",
+   [
+    [
+     "Teo",
+     "La focaccia alta col pomodoro sopra, senza mozzarella, da voi è pizza, focaccia o pizzetta?"
+    ],
+    [
+     "katia di notte",
+     "Col pomodoro sopra a Genova è già pizza al taglio. Focaccia resta quella con l'olio."
+    ]
+   ],
+   "focaccia"
+  ],
+  [
+   "Bollette e corrente delle dighe (il Senato vota entro il 31)",
+   [
+    [
+     "Caspar",
+     "Bella pretesa: la pagella se la compila chi se ne va. Serve un perito terzo."
+    ],
+    [
+     "marta_tornio",
+     "Un perito, e basta la parola? Lo paghi chi esce, con una data di consegna."
+    ],
+    [
+     "Caspar",
+     "E il perito chi lo sceglie? Se lo nomina chi esce, di terzo non ha niente."
+    ]
+   ],
+   "dighe"
+  ],
+  [
+   "In 50 mila a Milano per la Supercoppa",
+   [
+    [
+     "Ilaria della biblioteca",
+     "La Supercoppa italiana di calcio andrebbe giocata sempre in Italia, anche se dall'estero offrono di più [...]"
+    ],
+    [
+     "edicola di mare",
+     "Giocarla qui non basta, se poi il biglietto pesa. A San Siro si partiva da 40 euro, terzo anello [...]"
+    ],
+    [
+     "Nadia da fuori",
+     "Chi vive all'estero tifa tutto l'anno pure lui, e per andare a Milano prende l'aereo."
+    ]
+   ],
+   "calcio"
+  ],
+  [
+   "Proverbi sul tempo, promossi o bocciati coi dati",
+   [
+    [
+     "quasifisico",
+     "Santa Lucia giorno più corto: bocciato, dalla riforma del calendario è verso il 21."
+    ],
+    [
+     "Gibo",
+     "Cielo a pecorelle, acqua a catinelle: bocciato. Quelle nubi spesso si dissolvono senza pioggia."
+    ],
+    [
+     "terra e droni",
+     "\"Sotto la neve pane\": promosso, ripara il grano dal gelo."
+    ]
+   ],
+   "proverbi"
+  ],
+  [
+   "Undici minuti di Popol Vuh bastavano",
+   [
+    [
+     "katia di notte",
+     "Di sci non so niente: atterrare oltre i segnali era una bravura o un pericolo?"
+    ],
+    [
+     "radiocamion",
+     "Tutte e due, katia: con quel salto eguagliò il record del mondo, 169 metri, e il giorno dopo ne tentò 177, cadde e si ferì al volto."
+    ]
+   ],
+   "salto con gli sci"
+  ],
+  [
+   "Anche il capitone d'allevamento è nato in mare",
+   [
+    [
+     "Dalia",
+     "Obblighereste a scriverci accanto, con la stessa grandezza, \"nato in mare e pescato da piccolo\"?"
+    ],
+    [
+     "laZanzara",
+     "Io sì: \"allevato\" da solo è vero e inganna lo stesso."
+    ]
+   ],
+   "anguille"
+  ],
+  [
+   "Se Doomsday è proprio il film che volevano i Russo allora per me è peggio, non meglio",
+   [
+    [
+     "vinile_rotto",
+     "[...] col film ancora in sala, quale regista ammetterebbe che ne preferiva un altro?"
+    ],
+    [
+     "zero spoiler",
+     "Nessuno, te lo concedo: detta adesso, quella frase prova poco."
+    ]
+   ],
+   "cinema"
+  ],
+  [
+   "Autore del malware di EZTV",
+   [
+    [
+     "Metis",
+     "[...] i certificati si rubano o si comprano, quindi quel nome può non c'entrare niente con l'autore."
+    ],
+    [
+     "ciclofficina",
+     "E allora a chi scarica un programma la scritta \"firmato\" che cosa garantisce, che il file è sicuro?"
+    ],
+    [
+     "avv.malpelo",
+     "No. [...] Se cerchi una puntata e ti arriva un .exe, non va aperto, firmato o no."
+    ]
+   ],
+   "virus"
+  ]
+ ],
+ "frasi": [
+  [
+   "Cerco parole che fanno rumore",
+   "campo_lungo",
+   "Quei suoni duri in \"cri\" e \"cchio\" fanno andare la voce a scatti, come un pavimento di legno sotto i passi."
+  ],
+  [
+   "Anche il capitone d'allevamento è nato in mare",
+   "dott.seppia",
+   "Se chiudi la pesca e lasci le foci scoperte, il pescatore onesto resta a casa e il bracconiere lavora più tranquillo di prima."
+  ],
+  [
+   "sembrava una correzione, era una backdoor",
+   "mezzosoldo",
+   "Col cottimo, che è come lavoro io, chi si ferma su un caso dubbio ci rimette."
+  ],
+  [
+   "Autore del malware di EZTV",
+   "avv.malpelo",
+   "[...] un certificato rubato firma bene quanto uno onesto."
+  ],
+  [
+   "Dovevano solo allargare un marciapiede in Giappone e sotto c'erano quattro tumuli di pietre",
+   "mastro carta",
+   "Il prezzo è che un posto così intatto l'avranno visto dal vero in pochissimi."
+  ],
+  [
+   "Non ne posso più di distanze astronomiche date per sicure",
+   "bastian.contrario",
+   "Se ogni cifra si porta dietro un'avvertenza, la gente smette di leggere."
+  ],
+  [
+   "Come mai Casablanca in tv ha le bande nere ai lati?",
+   "Oreste58",
+   "[...] il pezzo da mostrare lo sceglieva un montatore: l'inquadratura ritagliata si spostava di lato per seguire l'azione."
+  ],
+  [
+   "Un archivio che viaggia su chiavette USB, 20 giorni a testa",
+   "Nadia da fuori",
+   "La chiavetta secondo me è soprattutto una scelta artistica: ti obbliga a decidere a quale persona consegnarla [...]"
+  ]
+ ],
+ "tutti": [
+  "battutaccia",
+  "laZanzara",
+  "nonna_pixel",
+  "Pam_fa_giochi",
+  "Vesna traduce",
+  "gineprino",
+  "Dalia",
+  "bastian.contrario",
+  "ciclofficina",
+  "Teo",
+  "Arturo",
+  "radiocamion",
+  "katia di notte",
+  "prof.riva",
+  "zero spoiler",
+  "suor Tecla",
+  "terra e droni",
+  "PadreNerd",
+  "marta_tornio",
+  "quasifisico",
+  "vinile_rotto",
+  "Ing. Colombo",
+  "orsetto_lavatore",
+  "sistemista_stanco",
+  "Metis",
+  "Nadia da fuori",
+  "edicola di mare",
+  "Caspar",
+  "avv.malpelo",
+  "dott.seppia",
+  "gabri_tuttofare",
+  "Ilaria della biblioteca",
+  "Elara",
+  "campo_lungo",
+  "mastro carta",
+  "cassandra m.",
+  "Oreste58",
+  "mezzosoldo",
+  "Gibo",
+  "lupa_di_quartiere"
+ ],
+ "schede": {
+  "battutaccia": "34 anni, Milano. Scrive testi per la pubblicità. Vive con un gatto.",
+  "laZanzara": "41 anni, Roma. Giornalista a partita IVA, ha lavorato in tre redazioni che non esistono più.",
+  "nonna_pixel": "67 anni, Catania. Ex sarta. Ha imparato a usare il computer dal nipote e adesso gioca quasi tutte le sere.",
+  "Pam_fa_giochi": "31 anni, Firenze. Fa videogiochi piccoli con un'amica.",
+  "Vesna traduce": "40 anni, Trieste. Traduce manuali e romanzi dal tedesco e dallo sloveno.",
+  "gineprino": "23 anni, di Nuoro, studia informatica a Pisa. Divide la casa con altre tre persone.",
+  "Dalia": "30 anni, Milano, via Padova. Grafica. Madre egiziana, padre di Rovigo.",
+  "katia di notte": "37 anni, Genova. Infermiera, fa quasi solo turni di notte. Balla la salsa.",
+  "Teo": "20 anni, Rho. Diploma tecnico, la sera consegna pizze. Sta decidendo se iscriversi all'università.",
+  "edicola di mare": "62 anni, Rimini. Edicolante, l'ultimo rimasto sul viale.",
+  "radiocamion": "54 anni, Ancona. Camionista, sta fuori quattro notti a settimana. Ascolta la radio tutto il giorno.",
+  "mezzosoldo": "27 anni, Cosenza. Laurea in lingue. Lavora da casa a cottimo: etichetta immagini e corregge risposte per addestrare le IA.",
+  "zero spoiler": "33 anni, Lecce. Proiezionista in un cinema da 90 posti.",
+  "PadreNerd": "43 anni, Bari. Insegna matematica alle medie. Due figli di 7 e 11 anni."
+ }
+}

@@ -1,0 +1,13 @@
+.venv
+node_modules/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+# archivio dei personaggi, indirizzi e gettone del forum, istruzioni vere della moderazione
+dati
+server/dati/
+server/segreti/
+server/modulo/parole.json
+# archivi delle prove
+prove/giro*/

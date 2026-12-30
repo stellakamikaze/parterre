@@ -1,0 +1,10 @@
+{
+	"username-email": "Nome o email",
+	"username": "Nome",
+	"remember-me": "Resta collegato",
+	"forgot-password": "Hai dimenticato la password?",
+	"failed-login-attempt": "Accesso non riuscito",
+	"login-successful": "Sei dentro.",
+	"dont-have-account": "Non hai un account?",
+	"caps-lock-enabled": "Le maiuscole sono bloccate"
+}

@@ -1,0 +1,8 @@
+{
+	"results-matching": "{count, plural, one {{count} risultato per \"%2\" (%3 secondi)} other {{count} risultati per \"%2\" (%3 secondi)}}",
+	"type-to-search": "Scrivi per cercare",
+	"advanced-search": "Ricerca avanzata",
+	"in-titles-posts": "Nei titoli e nei messaggi",
+	"in-posts": "Nei messaggi",
+	"categories-watched-categories": "Sezioni seguite"
+}

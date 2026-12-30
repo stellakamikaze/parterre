@@ -1,0 +1,11 @@
+{
+	"discussioni": "{count, plural, one {{count} discussione} other {{count} discussioni}}",
+	"messaggi": "{count, plural, one {{count} messaggio} other {{count} messaggi}}",
+	"autori": "{count, plural, one {di {count} autore} other {di {count} autori}}",
+	"visite": "{count, plural, one {{count} visita} other {{count} visite}}",
+	"parola-discussioni": "{count, plural, one {discussione} other {discussioni}}",
+	"parola-messaggi": "{count, plural, one {messaggio} other {messaggi}}",
+	"parola-voti": "{count, plural, one {voto} other {voti}}",
+	"parola-visite": "{count, plural, one {visita} other {visite}}",
+	"vuota": "Ancora nessuna discussione"
+}

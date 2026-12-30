@@ -1,0 +1,22 @@
+{
+	"register": "Iscriviti",
+	"cancel-registration": "Annulla l'iscrizione",
+	"help.email": "Il tuo indirizzo resta nascosto agli altri.",
+	"help.username-restrictions": "Da %1 a %2 caratteri. Gli altri ti chiamano con @<span id='yourUsername'>nome</span>.",
+	"help.minimum-password-length": "Almeno %1 caratteri.",
+	"email-address": "Indirizzo email",
+	"email-address-placeholder": "nome@esempio.it",
+	"username": "Nome",
+	"username-placeholder": "Come vuoi farti chiamare",
+	"password-placeholder": "Scegli una password",
+	"confirm-password": "Ripeti la password",
+	"confirm-password-placeholder": "La stessa di sopra",
+	"register-now-button": "Iscriviti",
+	"terms-of-use": "Regole del forum",
+	"agree-to-terms-of-use": "Accetto le regole del forum",
+	"terms-of-use-error": "Per iscriverti devi accettare le regole",
+	"registration-added-to-queue": "La tua iscrizione aspetta che una persona la guardi. Ti scriviamo quando è accettata.",
+	"interstitial.intro": "Prima di continuare serve ancora qualcosa&hellip;",
+	"interstitial.intro-new": "Prima di aprire il tuo account serve ancora qualcosa&hellip;",
+	"interstitial.errors-found": "Controlla questi punti:"
+}

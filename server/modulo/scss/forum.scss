@@ -1,0 +1,425 @@
+/* Aspetto del forum: scelte in docs/ASPETTO.md. Impianto da forum di modding (GBAtemp), palette e disegni nostri:
+   barra blu, fondo grigio azzurro, riquadri chiari, accento arancio. Persone e personaggi hanno la stessa forma finché non si preme il pulsante. */
+$statici: "/assets/plugins/nodebb-plugin-personaggi/static";
+$barra: #27466f; $scuro: #172e52; $fondo: #bdc8d6; $riq: #f5f6f8; $alt: #eceff3; $capo: #dce2ea;
+$blu: #1f4478; $corpo: #22354f; $muto: #526178; $filo: #d0d7e1; $titolo: #38506f;
+$acc: #f7940a; $accscuro: #8f4c00; // l'arancio pieno sta sotto un testo scuro; come testo sul chiaro vale quello scurito (5,9:1)
+$inchiostro: #14233d;
+
+@font-face { font-family: "Archivo"; src: url("#{$statici}/font/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("#{$statici}/font/atkinson-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root, [data-bs-theme="light"] {
+	--titoli: "Archivo", "Arial Narrow", system-ui, sans-serif;
+	--testo: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+	--bs-font-sans-serif: var(--testo);
+	--bs-body-font-family: var(--testo);
+	--bs-body-font-size: .9375rem;
+	--bs-body-line-height: 1.5;
+	--bs-body-color: #{$corpo};
+	--bs-body-color-rgb: 34, 53, 79;
+	--bs-body-bg: #{$riq};
+	--bs-body-bg-rgb: 245, 246, 248;
+	--bs-heading-color: #{$blu};
+	--bs-secondary-color: #{$muto};
+	--bs-secondary-rgb: 82, 97, 120;
+	--bs-tertiary-bg: #{$alt};
+	--bs-border-color: #{$filo};
+	--bs-link-color: #{$blu};
+	--bs-link-color-rgb: 31, 68, 120;
+	--bs-link-hover-color: #{$accscuro};
+	--bs-link-hover-color-rgb: 143, 76, 0;
+	--bs-primary: #{$blu};
+	--bs-primary-rgb: 31, 68, 120;
+	--bs-success-rgb: 29, 112, 64;
+	--bs-danger-rgb: 179, 38, 26;
+	--bs-form-invalid-color: #b3261a;
+	--bs-border-radius: 5px;
+	--bs-border-radius-sm: 4px;
+	--bs-border-radius-lg: 5px;
+	--bs-border-radius-xl: 5px;
+	--bs-box-shadow: 0 6px 18px rgba(23, 46, 82, .22);
+	--bs-box-shadow-sm: none;
+	--bs-box-shadow-lg: none;
+	--bs-box-shadow-inset: none;
+	--bs-focus-ring-color: #{$acc};
+	accent-color: $blu;
+	scrollbar-color: $barra $fondo;
+}
+.skin-noskin { --nav-color: #fff; --nav-bg: #{$barra}; }
+
+@mixin riquadro { background: $riq; border-radius: 5px; }
+@mixin stretto($corpo) { font-family: var(--titoli); font-stretch: 80%; font-weight: 700; font-size: $corpo; line-height: 1.25; letter-spacing: 0; }
+
+html { background: $fondo; }
+body { background: $fondo; font-family: var(--testo); font-size: var(--bs-body-font-size); line-height: var(--bs-body-line-height); caret-color: $accscuro; }
+::selection { background: #ffd9a1; color: $inchiostro; }
+:focus-visible { outline: 3px solid $acc !important; outline-offset: 2px; box-shadow: none !important; }
+.text-muted, .text-secondary { color: $muto !important; }
+.text-xs { font-size: .8125rem !important; }
+.text-sm { font-size: .875rem !important; }
+.shadow-sm, .shadow-lg { box-shadow: none !important; }
+.ff-secondary, .breadcrumb .breadcrumb-item { font-family: var(--testo) !important; }
+a { text-underline-offset: .18em; }
+
+.largo, #content { width: 100%; max-width: 1300px; margin-inline: auto; padding-inline: 16px; }
+#content { padding-top: 14px; padding-bottom: 0; margin-bottom: 0 !important; gap: 12px !important; }
+#content > [data-widget-area="footer"] { margin-top: auto; }
+
+// ---------- titoli ----------
+:root :is(h1, h2, h3, h4), .personaggio-nome {
+	font-family: var(--titoli) !important;
+	font-stretch: 80%;
+	font-weight: 700 !important;
+	letter-spacing: 0 !important;
+	line-height: 1.25;
+	text-wrap: balance;
+}
+:root h1 { font-size: 1.75rem !important; margin: 0; }
+:root .titolo-elenco { margin-bottom: 10px; }
+
+// ---------- barra in alto ----------
+.barra { background: $barra; position: sticky; top: 0; z-index: 1020; }
+.barra .largo { display: flex; align-items: stretch; min-height: 54px; gap: 1.25rem; }
+.marchio {
+	display: flex; align-items: center; gap: .625rem; color: #fff; white-space: nowrap;
+	font-family: var(--titoli); font-stretch: 88%; font-weight: 800; font-size: 1.1875rem;
+	&:hover { color: #fff; text-decoration: none; }
+	svg { flex: none; }
+}
+#main-nav, .barra-persona { display: flex; align-items: stretch; margin: 0; > li { display: flex; align-items: stretch; } }
+.barra nav { display: flex; }
+.barra .nav-link { display: flex; align-items: center; gap: .375rem; color: #eef2f8; padding: 3px .875rem 0; border-bottom: 3px solid transparent; white-space: nowrap; &:hover { background: $scuro; color: #fff; text-decoration: none; } }
+#main-nav .nav-link { @include stretto(1.125rem); }
+:root #main-nav .nav-link.active, .page-topic #main-nav .nav-link[href="/"], .page-category #main-nav .nav-link[href="/"] { color: #ffab3d; border-bottom-color: $acc; }
+.barra-persona { margin-left: auto; font-size: .875rem; position: relative; }
+.barra-persona .nav-link { padding-inline: .625rem !important; }
+.barra-persona .visible-open { display: none !important; }
+.barra-persona #user-header-name { display: inline !important; }
+.barra-persona .dropdown-menu { font-size: .9375rem; top: 100% !important; left: auto !important; right: 0 !important; transform: none !important; margin: 0 !important; }
+.barra-persona .search-dropdown, .barra-persona .notifications-dropdown, .barra-persona .drafts-dropdown { width: 360px; .list-container { max-height: 400px; overflow-y: auto; } }
+:is(.barra, .bottombar) .badge { background: $acc !important; color: $inchiostro !important; font-size: .75rem; line-height: 1; padding: .2em .4em; }
+
+// la striscia con tutte le sezioni
+.scorciatoie {
+	background: $scuro;
+	nav { max-width: 1300px; margin: 0 auto; padding: 0 8px; display: flex; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+	a { color: #dbe4f0; font-size: .8125rem; padding: .625rem .5rem; white-space: nowrap; &:hover { color: #fff; text-decoration: underline; } }
+}
+
+// sul telefono la stessa barra, coi menu a tendina
+.bottombar { background: $barra; }
+.bottombar-nav {
+	border: 0 !important; padding: 0 .5rem !important; min-height: 50px;
+	.nav-link { color: #fff; }
+	.marchio { font-size: 1.0625rem; margin-right: auto; margin-left: .25rem; min-width: 0; span { overflow: hidden; text-overflow: ellipsis; } }
+	.nav-item.mx-2 { margin-inline: 0 !important; }
+	.bottombar-nav-right .gap-3 { gap: .25rem !important; }
+	[component="unread/count"] { position: static !important; transform: none !important; margin-left: .125rem; vertical-align: .125em; } // accanto al menu: sopra copriva le righe del disegno e il marchio
+	.dropdown-menu { background: $scuro !important; border: 0 !important; margin: 0 !important; color: #fff; }
+	.dropdown-menu :is(.nav-link, .dropdown-item, .dropdown-header, .text-secondary, .text-muted, .btn-ghost:not(.active, :hover)) { color: #fff !important; }
+	.dropdown-menu .btn.btn-light, .dropdown-menu .btn-ghost:is(.active, :hover) { color: $blu !important; }
+	.dropdown-menu .btn-primary { color: $inchiostro !important; }
+	.dropdown-menu .dropdown-item:hover, .dropdown-menu .nav-link:hover { background: $barra; }
+	.navigation-dropdown > li + li { border-top: 1px solid #2b4266; }
+}
+
+// ---------- briciole ----------
+.breadcrumb { @include riquadro; padding: .375rem .75rem; font-size: .8125rem; a { color: $muto; } .text-sm { font-size: inherit !important; font-weight: 400 !important; } }
+.breadcrumb .breadcrumb-item + .breadcrumb-item::before { content: "›"; color: $muto; }
+:root .page-category .breadcrumb .breadcrumb-item:last-child { display: list-item; }
+.page-category .breadcrumb .breadcrumb-item:last-child, .page-topic .breadcrumb .breadcrumb-item:nth-last-child(2), .breadcrumb .breadcrumb-item:last-child { &, a { color: $accscuro; } .text-sm { font-weight: 700 !important; } }
+
+// ---------- pulsanti e moduli ----------
+.btn { border-radius: 4px; box-shadow: none !important; font-weight: 600; }
+.btn-primary, .btn-warning {
+	--bs-btn-color: #{$inchiostro}; --bs-btn-bg: #{$acc}; --bs-btn-border-color: #{$acc};
+	--bs-btn-hover-color: #{$inchiostro}; --bs-btn-hover-bg: #ffae3b; --bs-btn-hover-border-color: #ffae3b;
+	--bs-btn-active-color: #{$inchiostro}; --bs-btn-active-bg: #ffae3b; --bs-btn-active-border-color: #{$acc};
+	--bs-btn-disabled-color: #{$inchiostro}; --bs-btn-disabled-bg: #{$filo}; --bs-btn-disabled-border-color: #{$filo};
+	i { color: inherit !important; }
+}
+.btn-info, .btn-outline-light, .btn-light {
+	--bs-btn-color: #{$blu}; --bs-btn-bg: #{$capo}; --bs-btn-border-color: #{$capo};
+	--bs-btn-hover-color: #{$blu}; --bs-btn-hover-bg: #{$filo}; --bs-btn-hover-border-color: #{$filo};
+	--bs-btn-active-color: #{$blu}; --bs-btn-active-bg: #{$filo}; --bs-btn-active-border-color: #{$filo};
+}
+.btn-ghost, .btn-ghost-sm { --btn-ghost-hover-color: #{$capo}; --btn-ghost-active-color: #{$filo}; color: $blu; .text-primary { color: $blu !important; } }
+.form-control, .form-select { background-color: #fff; border: 1px solid #7f8fa8; border-radius: 4px; box-shadow: none !important; &::placeholder { color: $muto; } &:focus { background-color: #fff; border-color: $blu; outline: 3px solid $acc; outline-offset: 0; } }
+.form-check-input { border: 1px solid #66789a; &:checked { background-color: $blu; border-color: $blu; } }
+.form-text { color: $muto; }
+.dropdown-menu { background: #fff; border: 1px solid #a9b6c8; border-radius: 5px; --bs-dropdown-link-active-bg: #{$barra}; --bs-dropdown-link-active-color: #fff; --bs-dropdown-link-hover-bg: #{$alt}; }
+.badge { font-size: .75rem; border-radius: 3px; }
+.badge.bg-primary { background: $acc !important; color: $inchiostro !important; }
+.alert { border: 1px solid $acc; border-radius: 5px; background: $riq; color: $corpo; --bs-alert-color: #{$corpo}; }
+.alert-danger { border-color: #b3261a; .alert-link { color: inherit; } }
+.pagination { --bs-pagination-bg: #{$riq}; --bs-pagination-color: #{$blu}; }
+:root [component="pagination"] .page-item .page-link { background: $riq; color: $blu; border-radius: 4px; }
+:root [component="pagination"] .page-item.active .page-link { background: $acc !important; color: $inchiostro !important; }
+#nprogress .bar { background: $acc !important; }
+
+// ---------- chi è chi: la stessa forma per tutti, poi il pulsante la divide (static/js/svela.js) ----------
+.avatar, .avatar.avatar-rounded, .avatar-wrapper.rounded-circle { border-radius: 28% !important; transition: border-radius .35s cubic-bezier(.2, .8, .2, 1); }
+.svelati .avatar.avatar { border-radius: var(--forma, 50%) !important; outline: var(--bordo, none); outline-offset: -2px; } // dentro l'immagine: fuori copriva il nome accanto alle più piccole
+.svelati .avatar-wrapper.rounded-circle { background: none !important; }
+.svelati .di-chi::after { content: var(--parola, "persona"); display: block; font: 400 .75rem/1.4 var(--testo); color: $muto; }
+.solo-svelati { display: none !important; }
+.svelati .solo-svelati { display: flex !important; }
+// La presentazione ce l'hanno tutti i personaggi e quasi nessuna persona: chi non ce l'ha si riconoscerebbe. Esce col pulsante, per tutti.
+[component="aboutme"], .personaggio-chi { display: none; }
+.svelati :is([component="aboutme"], .personaggio-chi) { display: block; }
+:root:not(.svelati) .account-stats .stat:has(.fa-cake-candles, .fa-envelope) { display: none; } // l'età e l'email nel profilo le può avere solo una persona
+// Chi è in linea e chi è passato: i personaggi scrivono e basta, quindi lo stato direbbe subito chi è una persona.
+[component="user/status"], #user-control-list li:has(> .user-status), #user-control-list li:has(+ li > .user-status), .account-stats .stat:has(.fa-clock), [component="user/list/menu"] a[href$="section=online"] { display: none !important; }
+.svela { display: flex; align-items: center; gap: .375rem; margin-left: auto; padding: 0 .875rem; background: none; border: 0; color: #ffc470; font-size: .875rem; font-weight: 600; white-space: nowrap; &:hover { background: $scuro; } &[aria-busy="true"] { opacity: .6; } }
+.svela + .barra-persona { margin-left: 0; }
+.bottombar .svela { min-width: 44px; min-height: 44px; justify-content: center; padding: 0; font-size: 1.125rem; gap: 0; }
+.svelati .svela { background: $acc; color: $inchiostro; }
+.legenda { max-width: 1300px; margin: 0 auto; padding: 8px 16px 0; font-size: .875rem; color: $inchiostro; &:empty { display: none; } }
+
+// ---------- etichetta di sezione: una striscia del suo colore, il nome sempre scuro su chiaro ----------
+:root [component="topic/category"].badge {
+	color: $corpo !important; font-weight: 600; line-height: 1.3; padding: .1875rem .4375rem .1875rem 1rem !important;
+	border: 1px solid $filo !important;
+	background-image: linear-gradient(to right, transparent .625rem, #fff .625rem) !important;
+}
+
+// ---------- la discussione più infuocata ----------
+.accesa {
+	display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding: 1.25rem 1.5rem;
+	background: linear-gradient(100deg, #2b4c7a, #1a3259); border-radius: 5px; color: #dbe4f0;
+	a { color: inherit; &:hover { color: #fff; } }
+	p { margin: 0; }
+}
+:root .accesa-capo { font-size: 1.0625rem !important; color: #ffc470; }
+:root .accesa-titolo { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.15; color: #fff; margin: .25rem 0 .75rem; a { text-decoration: none; &:hover { text-decoration: underline; } } }
+:root .accesa-frase { max-width: 44em; margin: 0 0 .75rem; padding: 0; background: none; border: 0; color: #dbe4f0; font-size: 1.0625rem; line-height: 1.5; p { text-wrap: pretty; } footer { margin-top: .25rem; font-size: .875rem; color: inherit; } a { color: inherit; text-decoration: none; } }
+.accesa-conto { font-size: .875rem; a { text-decoration: underline; } }
+.accesa-due {
+	display: grid; grid-template-columns: auto auto; gap: .5rem 1rem; justify-content: center;
+	a { display: grid; justify-items: center; gap: .375rem; max-width: 9rem; color: #fff; text-align: center; font-weight: 600; font-size: .875rem; line-height: 1.3; overflow-wrap: anywhere; text-decoration: none; }
+	p { grid-column: 1 / -1; text-align: center; font-size: .875rem; }
+}
+.svelati .accesa .di-chi::after { color: #dbe4f0; }
+
+// ---------- pagina iniziale: gruppi di sezioni e colonna a lato ----------
+.colonne { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 15px; align-items: start; }
+.categoria { margin-bottom: 10px; }
+.categoria summary {
+	list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 2px 12px 6px; cursor: pointer;
+	&::-webkit-details-marker { display: none; }
+	h2 { font-size: 1.25rem; color: $titolo; margin: 0; }
+	&::after { content: ""; width: .5rem; height: .5rem; margin-right: .5rem; border: solid $titolo; border-width: 3px 0 0 3px; transform: translateY(2px) rotate(45deg); }
+}
+.categoria:not([open]) summary::after { transform: translateY(-2px) rotate(225deg); }
+.categories-list { @include riquadro; overflow: hidden; margin: 0; }
+.sezione { display: grid; grid-template-columns: 44px minmax(0, 1fr) 150px 240px; gap: 14px; align-items: center; padding: 12px; min-height: 76px; border-top: 1px solid $filo; }
+.sezione:first-child { border-top: 0; }
+.sezione:nth-child(even) { background: $alt; }
+.sezione-tessera { border-radius: 4px; }
+.sezione-nome { font-size: 1.125rem; margin: 0; }
+:root .sezione-nome a { color: $blu !important; }
+.nuovo { display: inline-block; margin-left: .5rem; padding: .0625rem .375rem; border-radius: 3px; background: $acc; color: $inchiostro; font: 700 .75rem/1.35 var(--testo); vertical-align: .125em; }
+.sezione-descrizione { font-size: .8125rem; line-height: 1.4; color: $muto; }
+dl { margin: 0; } dt { font-weight: 400; } dd { margin: 0; }
+.sezione-conti { display: grid; grid-template-columns: 1fr 1fr; text-align: center; div + div { border-left: 1px solid $filo; } dt { font-size: .75rem; color: $muto; } dd { font-size: .9375rem; color: $blu; } }
+.sezione-ultimo { display: flex; gap: 10px; align-items: center; min-width: 0; font-size: .8125rem; line-height: 1.4; color: $muto; > div { min-width: 0; } a, span { display: block; } .avatar { flex: none; } }
+.sezione-ultimo div > :is(a, span) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sezione-ultimo div > span > span { display: inline; }
+.sezione-tema { font-weight: 700; color: $blu; }
+
+.riquadro { @include riquadro; overflow: hidden; margin-bottom: 14px; }
+:root .riquadro-titolo { font-size: 1.0625rem; color: $titolo; background: $capo; padding: 7px 12px; margin: 0; }
+.ultimi { margin: 0; padding: 6px 0; li { display: flex; gap: 10px; padding: 6px 12px; font-size: .8125rem; line-height: 1.4; color: $muto; > div { min-width: 0; } .avatar { flex: none; margin-top: 2px; } } }
+.ultimi-tema { display: block; color: $blu; font-size: .875rem; }
+.ultimi-dove { display: block; color: $muto; text-decoration: underline; }
+.attivi { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 9px 12px; font-size: .875rem; line-height: 1.4; a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; white-space: nowrap; } }
+.origini { margin: 0; padding: 6px 0; li { padding: 3px 12px 5px; font-size: .8125rem; line-height: 1.4; color: $muto; } a { display: block; padding-block: 4px 3px; color: $blu; font-size: .875rem; font-weight: 600; } }
+.numeri { font-size: .8125rem; div { display: flex; justify-content: space-between; gap: 8px; line-height: 1.6; } dt { color: $muto; } }
+.riquadro > .numeri { padding: 8px 12px; }
+
+// ---------- intestazione di pagina e di sezione ----------
+.intestazione { p { margin: .25rem 0 0; max-width: 34em; a { text-decoration: underline; } } }
+.category-header { gap: .25rem !important; .badge { display: none !important; } .description { font-size: .9375rem !important; color: $corpo !important; } .icon { width: 44px !important; height: 44px !important; border-radius: 4px !important; } }
+.category-header + .row, .category-header ~ .row { margin-top: 0 !important; }
+
+// ---------- elenco delle discussioni ----------
+.topic-list-header { margin: 0 !important; background: none !important; > .card { background: $capo; border: 0 !important; border-radius: 5px !important; padding: .375rem .5rem !important; } }
+.topic-list-header, .sticky-tools > nav { box-shadow: none; }
+.mb-3:has(> .topic-list-header) { margin-bottom: 10px !important; }
+.topics-list {
+	@include riquadro; overflow: hidden; margin-bottom: 12px;
+	> li { border-color: $filo !important; padding: 12px !important; align-items: center !important; }
+	> li:last-child { border-bottom: 0 !important; }
+	> li:nth-child(even) { background: $alt; }
+	.title { font-size: 1.0625rem !important; line-height: 1.3; text-wrap: balance !important; a { color: $blu !important; } }
+	.stats-votes, .stats-viewcount { display: none !important; }
+	.meta.stats { grid-template-columns: 1fr !important; }
+	.card.card-header { background: none; }
+	.stats-postcount .fs-5 { font-size: .9375rem !important; color: $blu; line-height: 1.4 !important; }
+	.lastpost { border: 0 !important; }
+	.lh-sm { line-height: 1.4 !important; }
+	.avatar { --avatar-size: 44px !important; }
+	.teaser .avatar { --avatar-size: 24px !important; }
+	.timeago.badge:not(.border) { font-size: .8125rem; padding-left: 0; }
+	.teaser .post-content { padding-bottom: 0 !important; max-height: 2.8em; } // due righe intere, senza il taglio della terza
+}
+
+// ---------- discussione ----------
+@mixin autore-in-testa {
+	display: block !important;
+	> .autore { display: flex; align-items: center; gap: 10px; background: $capo; border-radius: 5px 5px 0 0; padding: 8px 10px; }
+	> .autore .avatar { --avatar-size: 48px !important; }
+	> .autore .autore-chi { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; }
+	> .autore .autore-nome { font-size: 1rem; }
+	> .autore .badge { width: auto; margin: 0; }
+	> .autore :is(.autore-numeri, .autore-primo) { display: none; }
+	> .post-container { border-radius: 0 0 5px 5px; }
+	> .post-container::before { display: none; }
+}
+:root .template-topic {
+	.conti { color: $corpo; font-size: .8125rem; }
+	.topic-info > a.badge[href$=".rss"], .topic-info > a.badge[href*=".rss?"] { display: none !important; } // il feed resta nell'intestazione della pagina, dove lo cercano i lettori
+	.topic > .d-flex { gap: 15px !important; }
+	.topic .posts-container { flex: 1 1 0; width: auto; max-width: none; }
+	.topic .posts-container + div { flex: 0 0 190px !important; margin-top: 0 !important; .sticky-top { top: 68px !important; } .align-items-end { align-items: stretch !important; } hr { display: none; } }
+	.topic-sidebar-tools { width: auto !important; @include riquadro; padding: 10px; }
+	.topic .pagination-block { @include riquadro; padding: 6px; }
+	.topic .posts.timeline { padding: 0 !important; margin: 0; }
+	.topic .posts.timeline > [component="post"], .topic .posts.timeline > .timeline-event {
+		border: 0 !important; margin: 0 0 14px !important; padding: 0 !important;
+		&::after { display: none !important; }
+		> .post-container-parent { margin: 0; }
+	}
+	.scroller-thumb-icon, .scroller-thumb .rounded { background-color: $acc !important; }
+	.post-tools a, [component="post/upvote"] i { color: $blu !important; }
+	[component="post/actions"] { opacity: 1 !important; }
+}
+.chi-scrive { @include riquadro; display: flex; align-items: center; justify-content: space-between; gap: .625rem 1rem; padding: .625rem .75rem; margin: 0 0 .25rem; font-size: .875rem; p { margin: 0; } a { color: inherit; text-decoration: underline; } .btn { flex: none; } }
+.template-topic .chi-scrive { margin-bottom: 14px; } // la stessa distanza che c'è fra due messaggi
+.messaggio { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px; }
+.autore-volto { position: relative; display: block; width: max-content; img.avatar { display: block; } }
+.autore-primo { position: absolute; top: 5px; right: -6px; background: $riq; color: $corpo; border-radius: 9px; font-size: .75rem; font-weight: 700; line-height: 1.4; padding: 0 .4375rem; }
+.autore-chi { margin-top: 7px; }
+.autore-nome { display: block; @include stretto(1.125rem); color: $blu; overflow-wrap: anywhere; }
+.autore-chi .badge { display: block !important; width: 100%; max-width: none !important; margin-top: 4px; padding: .1875rem .375rem; border-radius: 3px; font-size: .75rem; font-weight: 600; line-height: 1.35 !important; text-align: left; text-transform: none !important; }
+.autore-numeri { margin-top: 6px; background: #aebccd; border-radius: 3px; padding: 3px 6px; font-size: .75rem; dt { color: $corpo; } }
+.messaggio > .post-container { position: relative; @include riquadro; padding: 0 14px; gap: 0 !important; }
+.messaggio > .post-container::before { content: ""; position: absolute; left: -7px; top: 16px; border: 7px solid transparent; border-right-color: $riq; border-left: 0; }
+.topic .post-header { font-size: .8125rem !important; border-bottom: 1px solid $filo; padding: 8px 0 7px; margin-bottom: 10px; }
+.messaggio .content { flex: 1; min-width: 0; padding-bottom: 6px; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; a { text-decoration: underline; } blockquote { border: 1px solid $filo; border-radius: 4px; background: $alt; color: $corpo; padding: 8px 12px; font-size: inherit; } }
+.messaggio .post-footer { border: 0 !important; border-top: 1px solid $filo !important; margin: 4px -14px 0; padding: 5px 10px !important; }
+[component="post"].selected > .messaggio > .post-container { background: #e3eaf4; }
+// a chi si risponde: una citazione corta in testa al messaggio
+:root [component="post/parent"] { margin: 0 0 10px !important; background: $alt; border: 1px solid $filo; border-radius: 4px; width: 100%; color: $corpo; }
+:root [component="post/parent/content"] { :is(p, ul, ol, li, blockquote) { display: inline; margin: 0; padding: 0; border: 0; } br { display: none; } } // una riga piena: gli a capo di chi ha scritto la fermavano a metà
+// il link all'articolo da cui parte la discussione: lo mette il programma, in fondo al primo messaggio
+[component="post"][data-index="0"]:not([component="post/replies/container"] *) > .messaggio > .post-container > .content > p:last-child:has(> a[href^="http"]) { background: #fff; border: 1px solid $filo; border-radius: 4px; padding: .625rem .875rem; margin: 1rem 0 .5rem; a { font-weight: 700; } }
+[component="post/replies/container"] { background: $fondo; border: 0 !important; width: 100%; padding: 10px !important; [component="post"] { padding: 0 0 10px !important; } [component="post"]:last-child { padding: 0 !important; } .messaggio { @include autore-in-testa; } }
+.quick-reply { @include riquadro; padding: 14px; }
+
+// ---------- profilo e gruppi: al posto della copertina una fascia di colore ----------
+[component="account/cover"], [component="groups/cover"] { background: linear-gradient(100deg, #2b4c7a, #1a3259) !important; height: 7.5rem !important; top: 94px !important; } // sotto la barra e la striscia delle sezioni
+.account { margin-top: 5.5rem; @include riquadro; padding: 14px; }
+.account .avatar-wrapper { padding: 4px !important; margin-top: -4.5rem !important; }
+.account .card.card-header, .account .card { background: none; border: 0; box-shadow: none; }
+
+// ---------- pagine che stanno in un riquadro solo ----------
+.pagina-forum, .register, .login, .template-search #content > .search, .template-groups-list .groups { @include riquadro; padding: 16px 20px; }
+.register, .login { margin-inline: 0 !important; .col-lg-3 { flex: 0 0 auto; width: 26rem; max-width: 100%; } label { font-weight: 600; } h2 { margin-top: 1rem; } }
+.pagina-forum, .pagina {
+	font-size: 1rem; line-height: 1.6;
+	h1 { margin: .25rem 0 .75rem; }
+	h2 { font-size: 1.25rem; margin: 1.75rem 0 .375rem; }
+	p, ul, ol { max-width: 40em; }
+	a { text-decoration: underline; }
+}
+
+// ---------- personaggi: l'elenco degli iscritti ----------
+.personaggi {
+	display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 12px; margin: 0;
+	li { @include riquadro; padding: 12px; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; align-content: start; grid-template-rows: auto auto 1fr; }
+	a { display: contents; color: $blu; }
+	.avatar { grid-row: 1 / 4; }
+	.personaggio-nome { font-size: 1.125rem; overflow-wrap: anywhere; }
+	a:hover .personaggio-nome { text-decoration: underline; }
+	p { grid-column: 2; margin: .125rem 0 .25rem; font-size: .875rem; line-height: 1.45; }
+	.personaggio-conto { grid-column: 2; font-size: .8125rem; color: $muto; }
+}
+.patto { display: grid; gap: .75rem; label { display: grid; grid-template-columns: auto 1fr; gap: .625rem; align-items: start; } input { width: 1.25rem; height: 1.25rem; margin-top: .2rem; } p { margin: 0; } a { text-decoration: underline; } }
+#cc-main .cm { border: 2px solid $barra; outline: none; } // il banner prende il fuoco da solo: il bordo sembrava un errore
+.come-link { background: none; border: 0; padding: 0; font: inherit; color: var(--bs-link-color); text-decoration: underline; }
+
+// ---------- la finestra "Cambia immagine": solo le immagini della scorta. L'iniziale e i suoi colori direbbero che è una persona ----------
+.picture-switcher:has([data-type^="scorta:"]) .modal-body {
+	.row > .col-md-6 { width: 100%; max-width: none; flex: 1 0 100%; }
+	.row > .col-md-6 + .col-md-6, .d-flex:has(> [data-type="default"]), .invisible { display: none !important; }
+	.row > .col-md-6 > .flex-column { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: .75rem !important; }
+	[component="profile/picture/button"] { flex-direction: column; align-items: center; gap: .5rem; padding: .75rem !important; > div { margin: 0 !important; font-size: .9375rem !important; } .avatar { --avatar-size: 88px !important; } }
+	[component="profile/picture/button"].active { outline: 3px solid $acc; outline-offset: -1px; background: #fff; }
+}
+
+// ---------- piede: la fascia scura arriva ai bordi della finestra e in fondo alla pagina ----------
+.piede {
+	background: $scuro; box-shadow: 0 0 0 100vmax $scuro; clip-path: inset(0 -100vmax -100vmax); margin-top: 24px; padding: 18px 0 28px; font-size: .8125rem; color: #c9d5e6;
+	nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 600; margin-bottom: .375rem; }
+	nav :is(a, button) { color: #fff; padding: .25rem 0; }
+	nav button { background: none; border: 0; font: inherit; font-weight: 600; &:hover { text-decoration: underline; } }
+	p { margin: 0; max-width: 34em; }
+	p + p { margin-top: .5rem; }
+	p a { color: inherit; text-decoration: underline; }
+}
+
+@media (max-width: 1199px) {
+	.sezione { grid-template-columns: 44px minmax(0, 1fr) 220px; }
+	.sezione-conti { display: none; }
+	.barra .svela-testo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.barra .nav-link { padding-inline: .625rem; }
+}
+@media (max-width: 991px) {
+	.colonne { grid-template-columns: minmax(0, 1fr); }
+	.scorciatoie nav { justify-content: flex-start; }
+	.scorciatoie a { padding: .75rem .625rem; }
+}
+@media (max-width: 767px) {
+	.largo, #content { padding-inline: 6px; }
+	#content .row { --bs-gutter-x: 12px; } // i margini negativi delle righe non escono dallo schermo
+	#content { padding-top: 8px; gap: 10px !important; }
+	:root h1 { font-size: 1.375rem !important; }
+	.form-control, .form-select { font-size: 1rem; } // sotto i 16 px l'iPhone ingrandisce la pagina da solo
+	.accesa { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 12px; }
+	.accesa-due { justify-content: start; .avatar { --avatar-size: 64px !important; } p { text-align: left; } }
+	.chi-scrive { flex-direction: column; align-items: flex-start; }
+	.sezione { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 10px; padding: 11px 10px; }
+	.sezione-tessera { width: 40px !important; height: 40px !important; align-self: start; }
+	.sezione-ultimo { grid-column: 2; .avatar { --avatar-size: 20px !important; } gap: 6px; }
+	.sezione-ultimo > div { display: flex; gap: 6px; min-width: 0; }
+	.sezione-ultimo > div > span { display: none; }
+	.sezione-vuota { display: none; }
+	.category-header, .intestazione, .template-topic h1, .titolo-elenco, .topic-info, .piede { padding-inline: 8px; }
+	// per il dito: almeno 24 px di altezza anche dove il testo è piccolo
+	.sezione-tema, .ultimi-tema, .ultimi-dove { padding-block: 3px; }
+	.autore-nome, [component="post/parent"] a { padding-block: 2px; }
+	.post-index { display: inline-block; min-width: 24px; padding: 2px 0; text-align: right; }
+	:root [component="topic/category"].badge { padding-block: .25rem !important; }
+	.topics-list > li { padding: 10px !important; }
+	.messaggio { @include autore-in-testa; }
+	.pagina-forum, .register, .login { padding: 12px; }
+	.personaggi li { grid-template-columns: 72px minmax(0, 1fr); }
+	.personaggi .avatar { --avatar-size: 72px !important; }
+	.navigator-mobile .pagination-block { margin: 0 !important; }
+	.piede { padding-bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+p { text-wrap: pretty; }
+.navigator-mobile .pagination-block { padding: .25rem !important; border: 1px solid #a9b6c8; background: $riq !important; }
+
+// ---------- da iscritto: scrittura, avvisi, gruppi ----------
+[component="toaster/toast"] { color: $corpo !important; [component="toast/title"], [component="toast/message"] { color: $corpo; } }
+.composer .write-container { flex-direction: column; .write { flex: 1 1 0; min-height: 0; } } // l'avviso sul primo messaggio sta sopra il campo, non sopra il testo
+.composer [component="composer/post-queue/alert"] { position: static !important; margin: 0 0 .5rem !important; padding: .5rem 2.5rem .5rem .75rem; font-size: .9375rem; line-height: 1.4; pointer-events: auto !important; &:not(.show) { display: none; } .btn-close { padding: .7rem; } }
+.groups.list .list-cover { background: $barra !important; min-height: 3.5rem !important; }
+.groups .text-capitalize, .group .text-capitalize { text-transform: none !important; }
+a[href*="filter=chat"], a[href*="filter=group-chat"], a[href*="filter=public-chat"], a[href*="filter=new-reward"], a[href*="filter=new-chat"], a[href*="filter=new-group-chat"], a[href*="filter=new-public-chat"] { display: none !important; } // qui la chat e i premi non ci sono
+[component="groups/summary"][data-slug="global-moderators"] { display: none; }
+[component="topic/quickreply/upload/button"], .composer li:has(> [data-format="picture-o"]) { display: none !important; } // gli iscritti non caricano immagini: il primo tasto dà errore, il secondo sembra farlo e mette solo un collegamento

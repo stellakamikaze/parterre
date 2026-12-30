@@ -1,0 +1,1 @@
+{ "name": "nodebb-plugin-personaggi", "version": "1.0.0", "private": true, "main": "library.js", "nbbpm": { "compatibility": "^4.17.0" } }

@@ -1,0 +1,21 @@
+{
+	"category": "Sezione",
+	"subcategories": "Sottosezioni",
+	"new-topic-button": "Nuova discussione",
+	"guest-login-post": "Accedi per scrivere",
+	"no-topics": "<strong>Qui non c'è ancora nessuna discussione.</strong><br />La prima puoi aprirla tu.",
+	"browsing": "in questa pagina",
+	"no-replies": "Ancora nessuna risposta",
+	"no-new-posts": "Nessun messaggio",
+	"watching.description": "Avvisami delle discussioni nuove.<br/>Mostrale fra quelle da leggere e fra le ultime",
+	"tracking.description": "Mostra le discussioni fra quelle da leggere e fra le ultime",
+	"not-watching.description": "Mostra le discussioni solo fra le ultime",
+	"ignoring.description": "Non mostrarmi le discussioni di questa sezione",
+	"tracking": "Da leggere",
+	"watching.message": "Ora segui questa sezione",
+	"tracking.message": "Le discussioni di questa sezione compaiono fra quelle da leggere",
+	"notwatching.message": "Non segui più questa sezione",
+	"ignoring.message": "Questa sezione non ti compare più",
+	"watched-categories": "Sezioni seguite",
+	"x-more-categories": "Altre %1 sezioni"
+}

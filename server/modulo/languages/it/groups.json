@@ -1,0 +1,5 @@
+{
+	"x-members": "{count, plural, one {{count} iscritto} other {{count} iscritti}}",
+	"details.private": "Chiuso",
+	"details.public": "Aperto a tutti"
+}

@@ -1,0 +1,73 @@
+# Il forum in Docker. Si accende con server/avvia.sh. In linea ci mettiamo davanti un tunnel di Cloudflare, che parla solo col cancello.
+name: forum
+services:
+  nodebb:
+    build: .
+    image: forum-nodebb:4.17.4
+    container_name: forum-nodebb
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["127.0.0.1:4567:4567"]
+    environment:
+      TZ: Europe/Rome
+    env_file: [segreti/nodebb.env]
+    volumes:
+      - ./dati/config:/opt/config
+      - ./dati/build:/usr/src/app/build
+      - ./dati/uploads:/usr/src/app/public/uploads
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [forum, uscita]
+    mem_limit: 1500m
+    logging: { options: { max-size: 10m, max-file: "3" } }
+  db:
+    image: postgres:17-alpine
+    container_name: forum-db
+    restart: unless-stopped
+    env_file: [segreti/db.env]
+    environment:
+      POSTGRES_USER: nodebb
+      POSTGRES_DB: nodebb
+    volumes: ["./dati/db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U nodebb"], interval: 5s, retries: 20 }
+    security_opt: ["no-new-privileges:true"]
+    networks: [forum]
+    mem_limit: 768m
+    logging: { options: { max-size: 10m, max-file: "3" } }
+  # Il cancello: da internet si parla solo con lui. Mostra la landing a chi arriva la prima volta e tiene chiusa la gestione. Disco in sola lettura. La rete "uscita" serve solo ad aprire la porta su questo computer.
+  cancello:
+    image: node:24-alpine
+    container_name: forum-cancello
+    restart: unless-stopped
+    user: node
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: node /cancello/cancello.js
+    volumes: ["./cancello:/cancello:ro"]
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [forum, uscita]
+    mem_limit: 128m
+    healthcheck: { test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/robots.txt || exit 1"], interval: 30s, retries: 3 }
+    logging: { options: { max-size: 5m, max-file: "2" } }
+  # Il ponte verso la newsletter: ha la chiave di Ghost, quindi sta lontano dal contenitore che riceve le visite. Nessuna porta, disco in sola lettura. Registro: docker logs forum-ponte
+  ponte:
+    image: forum-nodebb:4.17.4
+    container_name: forum-ponte
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    entrypoint: ["tini", "--", "node", "/usr/src/app/node_modules/nodebb-plugin-personaggi/ponte.js"]
+    read_only: true
+    tmpfs: [/tmp]
+    env_file: [{ path: segreti/ghost.env, required: false }]
+    volumes: ["./dati/config:/opt/config:ro"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [forum, uscita]
+    mem_limit: 256m
+    logging: { options: { max-size: 5m, max-file: "2" } }
+networks:
+  forum: { internal: true }
+  uscita: {}

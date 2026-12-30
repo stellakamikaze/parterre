@@ -1,0 +1,3 @@
+{
+	"users-found-search-took": "{count, plural, one {{count} persona trovata in %2 secondi.} other {{count} persone trovate in %2 secondi.}}"
+}

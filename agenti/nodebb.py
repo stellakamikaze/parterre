@@ -183,6 +183,7 @@ class NodeBB:
             dal, da = int(A.imp("novita_dal") or 0), int(A.imp("novita_da") or 0)
             r = self.chiama("GET", NOVITA, uid, dal=dal, da=da, isc=int(A.imp("iscritti_da") or 0))
             with A.scrive():
+                moderazione.via.clear()  # da qui in poi la copia lo sa da sola
                 for v in r.get("via", []):  # prima ciò che è sparito: i messaggi dell'elenco sono quelli che valgono adesso, anche di chi è uscito e rientrato
                     self._togli(v["genere"], v["id"])
                 for m in r.get("messaggi", []):
@@ -200,19 +201,20 @@ class NodeBB:
                 break
         return nuovi
 
-    def sbircia(self) -> list:
-        """I messaggi delle persone che leggi() deve ancora prendere, senza spostare i segni e senza toccare la copia. Per la moderazione, mentre un personaggio scrive."""
-        dal, da, fuori = int(A.imp("novita_dal") or 0), int(A.imp("novita_da") or 0), []
+    def sbircia(self) -> tuple:
+        """(i messaggi delle persone, ciò che è stato tolto) che leggi() deve ancora prendere, senza spostare i segni e senza toccare la copia. Per la moderazione, mentre un personaggio scrive."""
+        dal, da, fuori, via = int(A.imp("novita_dal") or 0), int(A.imp("novita_da") or 0), [], []
         for _ in range(20):
             r = self.chiama("GET", NOVITA, min(self.uid.values()), dal=dal, da=da, isc=int(A.imp("iscritti_da") or 0))
             fuori += r.get("messaggi", [])
+            via += r.get("via", [])
             if not r.get("altro"):
                 break
             dal, da = max([dal, *(int(m["pid"]) for m in r.get("messaggi", []))]), int(r["ora"])
-        return fuori
+        return fuori, via
 
     def _prendi(self, m: dict) -> int:
-        testo, quando = str(m["testo"])[:6000], m["quando"] / 1000
+        testo, quando = str(m["testo"])[:moderazione.LUNGO], m["quando"] / 1000
         moderazione.arrivato(m)  # prima della copia: confronta con ciò che c'era
         with A.scrive() as c:
             if c.execute("UPDATE messaggi SET testo=? WHERE esterno=?", (testo, m["pid"])).rowcount:

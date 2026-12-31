@@ -66,6 +66,11 @@ const sale = (strada, headers = '') => new Promise((si) => {
 test('la prima volta "/" è la landing, poi è il forum', async () => {
 	assert.ok(landing(await chiama('/', { headers: HTML })));
 	assert.ok(!segna(await chiama('/', { headers: HTML })), 'chi ha solo aperto la landing la rivede');
+	for (const s of ['/?fbclid=PAZXh0bgNh', '/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PA', '/?igsh=abc', '/?']) {
+		assert.ok(landing(await chiama(s, { headers: HTML })), `chi arriva da ${s}`);
+		assert.ok(delForum(await chiama(s, { headers: VISTO })), `chi torna da ${s}`);
+	}
+	for (const s of ['/?register=ciao', '/?fbclid=PA&register=ciao', '/?loggedin=true', '/recent?fbclid=PA']) { assert.ok(delForum(await chiama(s, { headers: HTML })), `NodeBB che parla: ${s}`); }
 	assert.ok(delForum(await chiama('/', { headers: VISTO })));
 	assert.ok(delForum(await chiama('/', { headers: { ...HTML, cookie: 'altro=2; __Host-cancello=123.abc' } })), 'chi era entrato con la password');
 	assert.ok(delForum(await chiama('/', { headers: { accept: 'application/json' } })), 'chi non chiede una pagina');
@@ -92,6 +97,16 @@ test('NodeBB riceve la richiesta com\'è, senza i cookie del cancello', async ()
 	assert.equal(viste.at(-1).headers.cookie, 'express.sid=1');
 	await chiama('/topic/1', { headers: VISTO });
 	assert.equal(viste.at(-1).headers.cookie, undefined);
+});
+
+test('se lo script della landing non parte, la password non finisce nell\'indirizzo', () => {
+	const leggi = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '../server/cancello/landing', f), 'utf8');
+	const [modulo] = /<form[\s\S]*?<\/form>/.exec(leggi('modello.html'));
+	assert.match(modulo, /^<form method="post" action="\/register" novalidate>/);
+	const bottoni = modulo.match(/<button(?![^>]*type="button")[^>]*>/g);
+	assert.deepEqual(bottoni, ['<button disabled>']); // spento anche per il tasto Invio
+	const js = leggi('landing.js');
+	assert.ok(js.indexOf('manda.disabled = false') > js.indexOf('modulo.onsubmit = '), 'il bottone si accende solo quando c\'è chi raccoglie l\'invio');
 });
 
 test('la gestione da internet resta chiusa', async () => {

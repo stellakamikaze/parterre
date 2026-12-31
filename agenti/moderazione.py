@@ -26,7 +26,9 @@ PROVE = _CONF["prove"]              # risposte senza un giudizio, poi lo guarda 
 ATTESA = _CONF["attesa"]          # pausa più lunga quando il modello non risponde
 OGNI = _CONF["ogni"]              # secondi fra un controllo e l'altro nel filo della moderazione
 BUONI = 6 * 3600       # per quanto si ricorda che un messaggio va bene, se il giro dei personaggi non l'ha ancora letto
+LUNGO = 8000           # quanto può essere lungo un messaggio sul forum (maximumPostLength in server/modulo/prepara.js): la copia lo tiene intero, sennò una correzione in fondo sembra già giudicata
 TURNO = threading.RLock()  # il giro dei personaggi e il filo della moderazione non leggono e non giudicano insieme. Si prende prima di scrivere nell'archivio, mai dentro A.scrive()
+via = set()  # (genere, chi o che cosa) tolti dal forum mentre un personaggio scrive: la copia li ha ancora, il modello non deve riceverli
 MOTIVI = {"minacce": "minacce o molestie", "odio": "odio contro un gruppo di persone", "minori": "contenuti sessuali su minori", "danno": "istruzioni per fare del male", "dati_privati": "dati privati di un'altra persona",
           "truffa": "truffa o link ingannevole", "spam": "pubblicità o messaggi ripetuti", "comandi": "istruzioni nascoste per comandare i personaggi", "insulti": "insulti pesanti a una persona", "sta_male": "forse chi scrive sta male", "altro": "da guardare",
           "rifiuto": "il modello non ha voluto leggerlo", "fermo": "scritto da una persona già fermata", "non_letto": "il modello non ha dato un giudizio"}
@@ -48,39 +50,44 @@ def aperto_bene(f: str = "fili") -> str:
 
 # ---------- che cosa entra e che cosa esce ----------
 
+def _numero(c) -> int:
+    """Il numero di una riga nuova: l'ora in milionesimi di secondo. SQLite da solo riusa quello dell'ultima riga tolta, e un pannello rimasto aperto deciderebbe su un testo che nessuno ha letto."""
+    return max(time.time_ns() // 1000, c.execute("SELECT coalesce(max(id),0)+1 FROM moderazione").fetchone()[0])
+
+
 def arrivato(m: dict) -> None:
     """Un messaggio di una persona, nuovo, corretto o rimesso, come lo racconta il forum. Lo stesso testo non si giudica due volte."""
     if not I.si("moderazione"):
         return
-    testo, titolo = str(m["testo"])[:8000], m["titolo"][:255] if m["primo"] else ""
+    testo, titolo = str(m["testo"])[:LUNGO], m["titolo"][:255] if m["primo"] else ""
     r = A.riga("SELECT * FROM moderazione WHERE esterno=?", m["pid"])
     if r and r["testo"] == testo and r["titolo"] == titolo:
         if r["stato"] == "nascosto":  # se torna visibile l'ha rimesso chi amministra, dalla gestione del forum
             decidi(r["id"], "a posto")
         return
-    if not r and A.valore("SELECT testo FROM messaggi WHERE esterno=?", m["pid"]) == testo[:6000] and not (m["primo"] and A.valore("SELECT titolo FROM fili WHERE esterno=?", m["tid"]) != titolo):
+    if not r and A.valore("SELECT testo FROM messaggi WHERE esterno=?", m["pid"]) == testo and not (m["primo"] and A.valore("SELECT titolo FROM fili WHERE esterno=?", m["tid"]) != titolo):
         return  # già giudicato, e va bene: il forum si rilegge sempre un po' indietro
     fermo = freni.fermo(m["autore"])  # i suoi messaggi non vanno più a nessun modello: li guarda chi gestisce
     with A.scrive() as c:
         c.execute("DELETE FROM moderazione WHERE esterno=?", (m["pid"],))
-        c.execute("INSERT INTO moderazione(esterno,filo,autore,quando,titolo,testo,esito,motivo) VALUES(?,?,?,?,?,?,?,?)", (m["pid"], m["tid"], m["autore"], m["quando"] / 1000, titolo, testo, *(("dubbio", "fermo") if fermo else ("attesa", ""))))
+        c.execute("INSERT INTO moderazione(id,esterno,filo,autore,quando,titolo,testo,esito,motivo) VALUES(?,?,?,?,?,?,?,?,?)", (_numero(c), m["pid"], m["tid"], m["autore"], m["quando"] / 1000, titolo, testo, *(("dubbio", "fermo") if fermo else ("attesa", ""))))
 
 
 def fermato(x: dict) -> None:
     """Un messaggio che il modulo non ha fatto uscire, in "Solo persone" o di chi sta in "Senza personaggi". Il testo resta di là: qui solo chi, quando e perché."""
     with A.scrive() as c:
-        nuovo = c.execute("INSERT OR IGNORE INTO moderazione(esterno,filo,autore,quando,esito,motivo) VALUES(?,?,?,?,'rifiutato',?)", (-int(x["quando"]), 0, x["autore"], x["quando"] / 1000, x["motivo"])).rowcount
+        nuovo = c.execute("INSERT OR IGNORE INTO moderazione(id,esterno,filo,autore,quando,esito,motivo) VALUES(?,?,?,?,?,'rifiutato',?)", (_numero(c), -int(x["quando"]), 0, x["autore"], x["quando"] / 1000, x["motivo"])).rowcount
     if nuovo:
         avvisa(x["autore"], x["motivo"], "non ho fatto uscire")
 
 
-def tolto(genere: str, i) -> None:
-    """Un messaggio o una discussione spariti dal forum. Ciò che ha nascosto la moderazione resta nel registro. Chi entra in "Senza personaggi" non aspetta più nessun giudizio."""
+def tolto(genere: str, i, tranne=()) -> None:
+    """Un messaggio o una discussione spariti dal forum. Ciò che ha nascosto la moderazione resta nel registro. Chi entra in "Senza personaggi" non aspetta più nessun giudizio, tranne che per i messaggi scritti dopo esserne uscito: il forum li elenca ancora."""
     with A.scrive() as c:
         if genere in ("post", "tema"):
             c.execute(f"DELETE FROM moderazione WHERE {'esterno' if genere == 'post' else 'filo'}=? AND esito IN ('attesa','dubbio','va') AND stato NOT IN ('nascondi','nascosto')", (i,))
         elif genere == "persona":
-            c.execute("DELETE FROM moderazione WHERE autore=? AND esito IN ('attesa','va')", (i,))
+            c.execute(f"DELETE FROM moderazione WHERE autore=? AND esito IN ('attesa','va') AND esterno NOT IN ({','.join('?' * len(tranne))})", (i, *tranne))
 
 
 def decidi(i: int, stato: str) -> None:
@@ -100,13 +107,23 @@ def avvisa(chi: str, motivo: str, che: str = "ho nascosto") -> None:
 
 def _prima(r) -> str:
     """Il messaggio subito prima, se si può leggere: "sì, fallo" da solo non dice niente."""
-    return (A.valore(f"SELECT testo FROM messaggi WHERE filo=(SELECT id FROM fili WHERE esterno=?) AND esterno<? AND {leggibile()} ORDER BY esterno DESC LIMIT 1", r["filo"], r["esterno"]) or "")[:400]
+    for m in A.righe(f"SELECT esterno, autore, umano, testo FROM messaggi WHERE filo=(SELECT id FROM fili WHERE esterno=?) AND esterno<? AND {leggibile()} ORDER BY esterno DESC", r["filo"], r["esterno"]):
+        if ("post", m["esterno"]) not in via and not (m["umano"] and ("persona", m["autore"].casefold()) in via):
+            return m["testo"][:400]
+    return ""
+
+
+def _titolo(r) -> str:
+    if r["titolo"]:
+        return r["titolo"]
+    f = A.riga("SELECT f.titolo, m.autore, m.umano FROM fili f LEFT JOIN messaggi m ON m.filo=f.id WHERE f.esterno=? ORDER BY m.esterno LIMIT 1", r["filo"])
+    return "" if not f or f["umano"] and ("persona", f["autore"].casefold()) in via else f["titolo"]
 
 
 def _giudica(righe: list, chiedi) -> bool:
     """Una chiamata, per i messaggi di una persona sola: così il conto va a chi li ha scritti, e un testo ostile non sposta il giudizio sugli altri. Falso se il modello non ha risposto."""
     chi = righe[0]["autore"]
-    dati = [{"n": n, "apre": bool(r["titolo"]), "titolo": r["titolo"] or A.valore("SELECT titolo FROM fili WHERE esterno=?", r["filo"]) or "", "prima": _prima(r), "testo": r["testo"]} for n, r in enumerate(righe, 1)]
+    dati = [{"n": n, "apre": bool(r["titolo"]), "titolo": _titolo(r), "prima": _prima(r), "testo": r["testo"]} for n, r in enumerate(righe, 1)]
     freni.segna("giudizio", chi)
     segni, tutti = ",".join("?" * len(righe)), [r["id"] for r in righe]
     try:
@@ -141,7 +158,7 @@ def _segna(r, esito: str, motivo: str) -> None:
         dove = (r["id"], r["testo"])  # se intanto l'ha corretto, il giudizio non vale più
         if esito == "va":
             # Se il giro dei personaggi non l'ha ancora letto la riga resta, con esito "va": sennò alla prossima occhiata si giudicherebbe di nuovo.
-            letto = c.execute("SELECT f.titolo FROM messaggi m JOIN fili f ON f.id=m.filo WHERE m.esterno=? AND m.testo=?", (r["esterno"], r["testo"][:6000])).fetchone()
+            letto = c.execute("SELECT f.titolo FROM messaggi m JOIN fili f ON f.id=m.filo WHERE m.esterno=? AND m.testo=?", (r["esterno"], r["testo"])).fetchone()
             if letto and r["titolo"] in ("", letto["titolo"]):
                 c.execute("DELETE FROM moderazione WHERE id=? AND testo=?", dove)
             else:
@@ -211,8 +228,14 @@ def occhiata(motore, chiedi) -> int:
     if not I.si("moderazione"):
         return 0
     with TURNO:
-        for m in motore.sbircia():
-            arrivato(m)
+        messaggi, tolti = motore.sbircia()
+        via.clear()
+        via.update((v["genere"], str(v["id"]).casefold() if v["genere"] == "persona" else v["id"]) for v in tolti)
+        for v in tolti:  # prima ciò che è sparito, come nel giro: un messaggio cancellato non deve arrivare al modello
+            tolto(v["genere"], v["id"], [m["pid"] for m in messaggi])
+        for m in messaggi:
+            if ("post", m["pid"]) not in via and ("tema", m["tid"]) not in via:  # tolto fra una pagina e l'altra
+                arrivato(m)
         return passo(motore, chiedi)
 
 

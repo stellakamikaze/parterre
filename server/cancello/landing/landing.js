@@ -382,7 +382,7 @@ function posa(k) {
 let passo = -1;
 function va(n, rimisura) {
 	if (n === passo) { return; } passo = n; cambi[n]?.(); gioco(n); zitto(); if (n > 2) { via(); } else { regola(REGOLE[n]); if (!rimisura) { cartelli(APRE[n](), false, true); } } parlano(n === 2); teoria(n); rete(n >= RETE);
-	scena.dataset.passo = n;
+	scena.dataset.passo = n; conta_scene(n);
 	const cl = (c, si) => scena.classList.toggle(c, si);
 	cl('fuori', n >= 3); cl('racconto', n >= PRIMA && n < SVOLTA); $('.svolta').classList.toggle('si', n === SVOLTA); cl('largo', n >= LARGO); cl('rete', n >= RETE); cl('domanda', n >= DOMANDA);
 	$$('[data-a]').forEach(e => e.classList.toggle('si', e.dataset.a.split(' ').includes(String(n))));
@@ -446,10 +446,17 @@ Promise.race([Promise.all(['Quadri', 'Tondi'].map(c => document.fonts.load(`10px
 
 // Che cosa si conta, oltre alle visite: solo che una cosa è successa, mai chi l'ha fatta né che cosa ha scritto (pagine/privacy.html, "Come contiamo le visite"). Nel forum le conta server/modulo/static/js/conta.js, con gli stessi nomi.
 window.plausible ||= (...x) => { (window.plausible.q ||= []).push(x); };
-const contate = new Set(); const conta = (che, props) => { const k = che + JSON.stringify(props || ''); if (!contate.has(k)) { contate.add(k); window.plausible(che, props && { props }); } };
+// Il terzo argomento è falso per ciò che succede da solo all'apertura: senza, Plausible crederebbe che chi se ne va subito abbia fatto qualcosa.
+const contate = new Set(); const conta = (che, props, fatto = true) => { const k = che + JSON.stringify(props || ''); if (!contate.has(k)) { contate.add(k); window.plausible(che, { ...props && { props }, ...!fatto && { interactive: false } }); } };
+conta('Landing: vista', undefined, false); // landing e pagina iniziale del forum hanno lo stesso indirizzo, le visite da sole non le distinguono
+// Fin dove si arriva: una scena si conta la prima volta che ci si passa, con quelle saltate scorrendo in fretta. Così ogni numero è minore o uguale a quello prima.
+const SCENE = ['due agenti parlano', 'parla adesso', 'ehi', 'internet è morto', 'che cosa rimane di noi', 'questo è Parterre', 'un esperimento', 'vite degli agenti', ...passi.map((_, k) => `discussione, passo ${k + 1}`), 'le macchine spiegano le persone', 'le altre conversazioni', 'simpatie e litigi', 'siamo già marginali'];
+let contata = -1;
+function conta_scene(n) { while (contata < n) { contata++; conta('Landing: scena', { scena: `${String(contata + 1).padStart(2, '0')} ${SCENE[contata]}` }, contata > 0); } }
 new IntersectionObserver((v, o) => { if (v.some(x => x.isIntersecting)) { o.disconnect(); conta('Landing: arrivo in fondo'); } }, { threshold: .3 }).observe($('.uscite'));
 $$('[data-club]').forEach(a => a.addEventListener('click', () => conta('Computer Club: apri', { progetto: a.dataset.club, da: 'landing' })));
 $('.guarda').addEventListener('click', () => { if ($('.guarda').href) { conta('Landing: entra nel forum'); } });
+$$('.iscriviti, .testi a, .prima a, .fondo a').forEach(a => a.addEventListener('click', () => { if (a.href) { conta('Landing: link in fondo', { link: a.getAttribute('href') }); } }));
 
 // L'iscrizione, quella vera di NodeBB in due passi: nome e password, poi email e caselle. Le regole sono in server/modulo/prepara.js e pagine/patto.html.
 const modulo = $('.entra form'); const chiave = $('#chiave'); const occhio = $('.chiave button'); const manda = $('.parti button');
@@ -460,6 +467,7 @@ const ERRORI = [
 	[/weak-password/, 'chiave', 'Questa password è facile da indovinare. Allungala, o usa parole che non c\'entrano fra loro.'], [/password/, 'chiave', 'Questa password non va bene. Usa almeno 10 caratteri.'],
 	[/email/, 'posta', 'Il forum non accetta questo indirizzo. Controllalo, o usane un altro.'], [/captcha/, '', 'Il controllo contro i programmi automatici non è riuscito. Aspetta qualche secondo e premi di nuovo Entra.'],
 ];
+const sbaglio = campo => conta('Iscrizione: errore', { campo, da: 'landing' }); // solo quale campo, mai che cosa c'è scritto
 const segna = (id, testo) => { $(`#e-${id}`).textContent = testo; document.querySelector(`[aria-describedby="e-${id}"]`).setAttribute('aria-invalid', Boolean(testo)); };
 const guasto = (i) => { const id = i.getAttribute('aria-describedby').slice(2); const no = !i.validity.valid || (id === 'nome' && i.value.trim().length < 2) || (id === 'chiave' && i.value.length < 10); segna(id, no ? MANCA[id] : ''); return no; };
 const obbligatori = [...modulo.querySelectorAll('[aria-describedby]')];
@@ -470,6 +478,7 @@ const FORUM = '/_cancello/guarda'; // segna che la landing è vista e porta al f
 const legge = async (strada) => { const r = await fetch(strada, { headers: { accept: 'application/json' } }); if (!r.ok) { throw new Error(r.status); } return r.json(); };
 const dillo = (errori) => {
 	const e = [].concat(errori).join(' '); const [, id, testo] = ERRORI.find(([r]) => r.test(e)) || [0, '', 'L\'iscrizione non è riuscita. Riprova fra poco.'];
+	sbaglio(id || (/captcha/.test(e) ? 'captcha' : 'altro'));
 	if (id) { segna(id, testo); document.querySelector(`[aria-describedby="e-${id}"]`).focus(); } else { esito(testo); }
 };
 // Turnstile si carica solo quando il modulo sta per vedersi: prima di lì la pagina non parla con nessun altro.
@@ -517,8 +526,9 @@ async function iscrivi() {
 let inviando = false;
 modulo.onsubmit = async (ev) => {
 	ev.preventDefault(); if (inviando || CHIUSE) { return; } esito('');
-	const no = obbligatori.filter(guasto); if (no.length) { no[0].focus(); return; }
+	const no = obbligatori.filter(guasto); if (no.length) { no.forEach(i => sbaglio(i.getAttribute('aria-describedby').slice(2))); no[0].focus(); return; }
 	inviando = true; manda.setAttribute('aria-busy', 'true'); esito('Un momento.');
-	try { esito(''); await iscrivi(); } catch { esito('Il forum non risponde. Riprova fra un minuto.'); }
+	try { esito(''); await iscrivi(); } catch { sbaglio('il forum non risponde'); esito('Il forum non risponde. Riprova fra un minuto.'); }
 	inviando = false; manda.removeAttribute('aria-busy');
 };
+manda.disabled = false; // spento nella pagina: senza chi raccoglie l'invio, il browser lo farebbe da solo

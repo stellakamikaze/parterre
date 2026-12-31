@@ -10,7 +10,7 @@ const CODICE = readFileSync(join(__dirname, '../server/modulo/static/js/conta.js
 
 async function apre({ pathname = '/', referrer = '', type = 'navigate', io = {} } = {}) {
 	const contati = []; const ascolta = {}; const chiesti = [];
-	const window = { plausible: (che, { props }) => contati.push([che, { ...props }]) };
+	const window = { plausible: (che, { props }) => contati.push([che, { ...props }]), jQuery: () => ({ on: (nomi, f) => nomi.split(' ').forEach((n) => { ascolta[n] = f; }) }) };
 	runInNewContext(CODICE, {
 		window, Date, location: { origin: 'https://f', pathname }, performance: { getEntriesByType: () => [{ type }] },
 		document: { referrer, addEventListener: (e, f) => { ascolta[e] = f; } },
@@ -39,10 +39,30 @@ test('si contano l\'inizio dell\'iscrizione e i link del Computer Club, e niente
 	assert.deepEqual(altrove.contati, []);
 });
 
+test('del primo messaggio si conta solo che è successo, e solo quando è uscito ed è il primo', async () => {
+	const scrive = async (io, dato, evento = 'action:composer.posts.reply') => {
+		const p = await apre({ pathname: '/topic/1', io }); p.ascolta[evento]({}, dato); await new Promise(setImmediate); return p;
+	};
+	const uscito = { composerData: { content: 'segreto' }, data: { pid: 7, content: 'segreto' } };
+	for (const e of ['action:composer.topics.post', 'action:composer.posts.reply', 'action:quickreply.success']) {
+		assert.deepEqual((await scrive({ postcount: 1 }, uscito, e)).contati, [['Forum: primo messaggio', {}]]);
+	}
+	assert.deepEqual((await scrive({ postcount: 2 }, uscito)).contati, []);
+	assert.deepEqual((await scrive({}, uscito)).contati, []);
+	const fermo = await scrive({ postcount: 1 }, { data: { queued: true } });
+	assert.deepEqual([fermo.contati, fermo.chiesti], [[], []]);
+});
+
 test('ogni evento ha il suo obiettivo in Plausible, con lo stesso nome', () => {
 	const sql = readFileSync(join(__dirname, '../server/obiettivi.sql'), 'utf8');
 	const landing = readFileSync(join(__dirname, '../server/cancello/landing/landing.js'), 'utf8');
 	const nomi = new Set([...(CODICE + landing).matchAll(/\bconta\('([^']+)'/g)].map(x => x[1]));
-	assert.equal(nomi.size, 5);
+	assert.equal(nomi.size, 10);
 	for (const n of nomi) { assert.ok(sql.includes(`'${n}'`), n); }
+	assert.ok(readFileSync(join(__dirname, '../server/modulo/pagine/privacy.html'), 'utf8').includes('succedono dieci cose'), 'la Privacy ne promette un altro numero');
+	const viste = new Set(); const ammesse = /'\{([a-z,]+)\}'::varchar/.exec(sql)[1].split(',');
+	for (const [, props] of (CODICE + landing).matchAll(/\bconta\('[^']+', \{ ([^}]*)/g)) {
+		for (const [, x] of props.matchAll(/(?:^|, )([a-z]+)(?=[:,]|\s*$)/g)) { assert.ok(ammesse.includes(x), x); viste.add(x); }
+	}
+	assert.deepEqual([...viste].sort(), [...ammesse].sort());
 });

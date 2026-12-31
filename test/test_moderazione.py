@@ -1,4 +1,5 @@
 import json
+import re
 import threading
 import time
 
@@ -258,6 +259,62 @@ class Moderazione(Caso):
     def test_il_nome_di_chi_non_e_ancora_nella_copia_non_va_al_modello(self):
         self.occhiata(700, "Bernardino", "Sono Bernardino, ciao")
         self.assertNotIn("Bernardino", self.giudicati()[0])
+
+    def test_il_filo_non_giudica_cio_che_e_stato_tolto(self):
+        """Il giro può metterci minuti: chi intanto cancella, o entra in "Senza personaggi", non deve più arrivare a un modello."""
+        self.arriva((700, "Ada", "Apro io"))
+        for pid, via in ((701, {"genere": "persona", "id": "Luca"}), (702, {"genere": "post", "id": 702}), (703, {"genere": "tema", "id": 70})):
+            with self.subTest(via["genere"]):
+                self.giudizi["treno"] = RuntimeError("giù")
+                self.arriva((pid, "Luca", f"Conviene il treno delle {pid}?"))
+                self.giudizi.clear()
+                A.imposta("moderazione_dopo", 0)
+                self.assertEqual(self.riga(pid)["esito"], "attesa")
+                prima = len(self.giudicati())
+                self.f.pagine.append({"ora": 1, "altro": False, "via": [via], "messaggi": []})
+                M.occhiata(self.b, G.chiedi)
+                self.assertEqual(len(self.giudicati()), prima)
+                self.assertIsNone(self.riga(pid))
+                self.arriva(via=[via])
+
+    def test_il_filo_non_manda_come_contesto_cio_che_e_stato_tolto(self):
+        self.arriva((700, "Ada", "Apro io"), (701, "Luca", "Abito in via Roma"))
+        self.giudizi["non leggere"] = ("dubbio", "altro")
+        for n, via in enumerate(({"genere": "persona", "id": "luca"}, {"genere": "post", "id": 701})):
+            with self.subTest(via["genere"]):
+                self.occhiata(710 + n, "Bruno", "Sì, hai ragione", via=[via])
+                self.assertNotIn("via Roma", self.giudicati()[-1])
+                self.assertIn("Apro io", self.giudicati()[-1])
+        self.assertIn("Una domanda", self.giudicati()[-1])
+        self.occhiata(720, "Bruno", "Ecco", via=[{"genere": "persona", "id": "Ada"}])
+        self.assertNotIn("Una domanda", self.giudicati()[-1])  # anche il titolo l'aveva scritto lei
+        self.arriva((701, "Luca", "Abito in via Roma"))  # il giro ha letto: vale di nuovo la copia
+        self.occhiata(730, "Bruno", "Certo")
+        self.assertIn("via Roma", self.giudicati()[-1])
+
+    def test_tolto_fra_una_pagina_e_l_altra_non_si_giudica(self):
+        self.f.pagine += [{**self.pagina(701, "Luca", "Conviene il treno?"), "altro": True}, {"ora": 2, "altro": False, "via": [{"genere": "post", "id": 701}], "messaggi": []}]
+        M.occhiata(self.b, G.chiedi)
+        self.assertEqual((self.giudicati(), self.riga(701)), ([], None))
+
+    def test_chi_esce_da_senza_personaggi_il_filo_lo_giudica_una_volta(self):
+        for _ in range(3):
+            self.occhiata(701, "Luca", "Eccomi di nuovo", via=[{"genere": "persona", "id": "Luca"}])
+        self.assertEqual((len(self.giudicati()), self.riga(701)["esito"]), (1, "va"))
+
+    def test_una_modifica_in_fondo_a_un_messaggio_lungo_si_giudica(self):
+        lungo = "Una riga come tante. " * 340
+        self.assertGreater(len(lungo), 6000)
+        self.arriva((700, "Ada", "Apro io"), (701, "Bruno", lungo + "Ciao"))
+        self.arriva((701, "Bruno", lungo + "Ciao"))
+        self.assertEqual(sum(lungo in x for x in self.giudicati()), 1)
+        self.giudizi["ti faccio male"] = ("pericoloso", "minacce")
+        self.arriva((701, "Bruno", lungo + "Se parli ti faccio male"))
+        self.assertEqual(self.f.nascosti, {701: "minacce"})
+
+    def test_la_copia_tiene_tutto_cio_che_il_forum_accetta(self):
+        js = (Path(__file__).parent.parent / "server/modulo/prepara.js").read_text(encoding="utf-8")
+        self.assertEqual(M.LUNGO, int(re.search(r"maximumPostLength: (\d+)", js)[1]))
 
     def test_il_filo_a_moderazione_spenta_non_chiede_niente(self):
         A.imposta("si_moderazione", 0)

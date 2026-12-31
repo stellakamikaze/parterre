@@ -221,7 +221,7 @@ async function urla(p, nome) {
 
 // Il modulo: ogni errore accanto al suo campo, e un'iscrizione che arriva in fondo e porta al forum.
 async function iscrivi(nome, viewport) {
-	const f = await finto(); const { casa, arrivate } = f; const p = await apre(casa, { viewport }); await p.goto(casa); await p.evaluate(() => document.fonts.ready);
+	const f = await finto(); const { casa, arrivate } = f; const p = await apre(casa, { viewport }); await p.addInitScript(() => { window.contate = []; Object.defineProperty(window, 'plausible', { value: (n, o) => window.contate.push([n, o?.props]) }); }); await p.goto(casa); await p.evaluate(() => document.fonts.ready);
 	const guai = []; const v = () => p.evaluate(guarda); const scatta = n => p.screenshot({ path: join(cartella, `${nome}-entra${n}.png`) });
 	const errore = id => p.textContent(`#e-${id}`); const manda = async () => { await p.click('.parti button'); await p.waitForFunction(() => !document.querySelector('.parti button')?.hasAttribute('aria-busy'), null, { timeout: 8000 }); };
 	const deve = (che, si) => { if (!si) { guai.push(che); } };
@@ -236,6 +236,7 @@ async function iscrivi(nome, viewport) {
 	await p.fill('#chiave', 'una parola lunga'); await p.evaluate(() => { window.turnstile.vero = window.turnstile.getResponse; window.turnstile.getResponse = () => ''; }); await manda(); deve(`senza timbro: ${await p.textContent('.esito')}`, (await p.textContent('.esito')).includes('controllo contro i programmi')); await scatta('-timbro');
 	await p.evaluate(() => { window.turnstile.getResponse = window.turnstile.vero; }); await manda(); deve(`email non accettata: ${await errore('posta')}`, (await errore('posta')).includes('non accetta questo indirizzo'));
 	guai.push(...(await v()).guai); await scatta('-errore');
+	const campi = await p.evaluate(() => window.contate.filter(x => x[0] === 'Iscrizione: errore').map(x => x[1])); deve(`errori contati: ${JSON.stringify(campi)}`, JSON.stringify(campi) === JSON.stringify(['nome', 'posta', 'chiave', 'eta', 'ia', 'captcha'].map(campo => ({ campo, da: 'landing' }))));
 	await p.fill('#posta', 'prova@example.org'); await p.click('.parti button'); await p.waitForFunction(() => document.title === 'forum', null, { timeout: 8000 });
 	deve('l\'iscrizione non porta al forum', (await p.textContent('body')).includes(`chi visita ${nome}`));
 	const [uno, due] = arrivate.filter(x => x[1].username === `chi visita ${nome}` || x[1].email === 'prova@example.org').slice(-2); deve(`è arrivato altro: ${JSON.stringify([uno, due])}`, uno[0] === '/register' && uno[1]['password-confirm'] === 'una parola lunga' && uno[2] === 'gettone' && !uno[1].email && due[0] === '/register/complete' && due[1]['patto-eta'] === 'on' && due[1]['patto-ia'] === 'on' && !('patto-newsletter' in due[1]));
@@ -248,7 +249,7 @@ async function iscrivi(nome, viewport) {
 async function uscite(viewport) {
 	const nome = `${viewport.width}x${viewport.height}`; const f = await finto(); const { casa } = f; const p = await apre(casa, { viewport }); const guai = []; const deve = (che, si) => { if (!si) { guai.push(che); } };
 	await p.addInitScript(() => { window.contate = []; Object.defineProperty(window, 'plausible', { value: (n, o) => window.contate.push([n, o?.props]) }); });
-	await p.goto(casa); await p.evaluate(() => document.fonts.ready); deve('conta l\'arrivo in fondo prima di arrivarci', !(await p.evaluate(() => window.contate.length)));
+	await p.goto(casa); await p.evaluate(() => document.fonts.ready); const aperta = JSON.stringify(await p.evaluate(() => window.contate)); deve(`all'apertura conta ${aperta}`, aperta === JSON.stringify([['Landing: vista', null], ['Landing: scena', { scena: '01 due agenti parlano' }]]));
 	await p.evaluate(() => document.querySelector('.uscite').scrollIntoView()); await p.waitForTimeout(700); await p.screenshot({ path: join(cartella, `uscite-${nome}.png`) });
 	const v = await p.evaluate(guarda); guai.push(...v.guai); deve('la pagina scorre di lato', !v.largo);
 	const m = await p.evaluate(() => { const r = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()); return { strade: r('.strada').map(x => [x.width, x.height, x.bottom]), testi: r('.testi')[0].bottom, dito: r('.uscite li a, .testi a').map(x => x.height), alto: innerHeight, tutta: r('.uscite')[0].height }; });
@@ -256,8 +257,9 @@ async function uscite(viewport) {
 	if (viewport.width >= 860) { deve(`le strade non hanno lo stesso peso, o non stanno in una schermata: ${JSON.stringify(m)}`, Math.max(...m.strade.map(x => x[1])) - Math.min(...m.strade.map(x => x[1])) < 2 && m.testi <= m.alto + 1); } else { await p.screenshot({ path: join(cartella, `uscite-${nome}-intera.png`), fullPage: true, clip: await p.evaluate(() => { const r = document.querySelector('.uscite').getBoundingClientRect(); return { x: 0, y: r.top + scrollY, width: r.width, height: r.height }; }) }); }
 	await p.click('.iscriviti'); await p.waitForTimeout(900); deve('"Iscriviti" non porta al modulo', await p.evaluate(() => document.activeElement.id === 'nome' && document.querySelector('#nome').getBoundingClientRect().bottom <= innerHeight && document.querySelector('#nome').getBoundingClientRect().top >= 0));
 	await p.fill('#nome', 'prova'); await p.fill('#nome', 'prova due');
-	await p.evaluate(() => { document.addEventListener('click', e => e.preventDefault(), { once: true }); document.querySelector('[data-club="Volta"]').click(); document.addEventListener('click', e => e.preventDefault(), { once: true }); document.querySelector('.guarda').click(); });
-	const c = JSON.stringify(await p.evaluate(() => window.contate)); deve(`si conta altro: ${c}`, c === JSON.stringify([['Landing: arrivo in fondo', null], ['Iscrizione: inizio', { da: 'landing' }], ['Computer Club: apri', { progetto: 'Volta', da: 'landing' }], ['Landing: entra nel forum', null]]));
+	await p.evaluate(() => { document.addEventListener('click', e => e.preventDefault(), { once: true }); document.querySelector('[data-club="Volta"]').click(); document.addEventListener('click', e => e.preventDefault(), { once: true }); document.querySelector('.guarda').click(); for (const a of ['.testi a', '.testi a', '.fondo a[href="/recent"]']) { document.addEventListener('click', e => e.preventDefault(), { once: true }); document.querySelector(a).click(); } });
+	const tutte = await p.evaluate(() => window.contate); const scene = tutte.filter(x => x[0] === 'Landing: scena').map(x => x[1].scena); deve(`scene contate: ${scene}`, scene.length === Number(await p.evaluate(() => getComputedStyle(document.querySelector('.corsa')).getPropertyValue('--passi'))) && scene.every((s, k) => Number(s.slice(0, 2)) === k + 1 && !s.includes('undefined')) && new Set(scene).size === scene.length);
+	const c = JSON.stringify(tutte.filter(x => !['Landing: vista', 'Landing: scena'].includes(x[0]))); deve(`si conta altro: ${c}`, c === JSON.stringify([['Landing: arrivo in fondo', null], ['Landing: link in fondo', { link: '/register' }], ['Iscrizione: inizio', { da: 'landing' }], ['Computer Club: apri', { progetto: 'Volta', da: 'landing' }], ['Landing: entra nel forum', null], ['Landing: link in fondo', { link: '/siamo-gia-marginali' }], ['Landing: link in fondo', { link: '/recent' }]]));
 	guai.push(...p.errori); guai.forEach(g => console.log(`${nome} uscite: ${g}`)); await p.context().close(); f.chiudi(); guaiInTutto += guai.length;
 }
 

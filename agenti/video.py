@@ -182,7 +182,8 @@ def a_blocchi(r: list, ogni: int = 25, massimo: int = 110_000) -> str:
             da = s
         else:
             b[-1][1] += " " + t
-    while b and sum(len(t) for _, t in b) > massimo:
+    b = [(s, t[:massimo // 8]) for s, t in b]  # sotto gli otto blocchi non se ne tolgono più: così in sette ci stanno sempre, e il giro finisce
+    while sum(len(t) for _, t in b) > massimo:
         b = [x for i, x in enumerate(b) if i % 8 != 7]
     return "\n".join(f"[{minuto(s)}] {t}" for s, t in b)
 

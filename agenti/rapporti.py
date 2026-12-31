@@ -104,9 +104,23 @@ def vita_nuova(p: dict) -> str:
     return t
 
 
+def che_nomina(nick: str) -> re.Pattern:
+    """Riconosce dove un testo nomina una persona. Chi si chiama "oggi" non fa sparire ogni frase con "oggi": se il nome è anche una parola di tutti i giorni vale solo con la chiocciola, o maiuscolo in mezzo a una frase.
+    È una parola di tutti i giorni se sta, minuscola, in tre notizie, o in tre messaggi dei personaggi di prima che quella persona arrivasse: dopo, sarebbero loro che la chiamano."""
+    n = re.escape(nick)
+    parola = re.compile(rf"(?<![\w@#./-]){re.escape(nick.lower())}(?![\w@/-])")
+    arrivo = A.valore("SELECT quando FROM iscritti WHERE nome=?", nick) or A.valore("SELECT min(quando) FROM messaggi WHERE autore=? AND umano=1", nick) or 0
+    volte = 0
+    for r in A.conn().execute("SELECT titolo||' '||sommario||' '||testo t FROM notizie WHERE t LIKE ? UNION ALL SELECT testo FROM messaggi WHERE umano=0 AND quando<? AND testo LIKE ?", (f"%{nick}%", arrivo, f"%{nick}%")):
+        volte += bool(parola.search(r["t"]))
+        if volte == 3:
+            return re.compile(rf"@(?i:{n})(?!\w)|(?<=[\w,;] ){re.escape(nick[0].upper() + nick[1:])}(?!\w)")
+    return re.compile(rf"(?<!\w){n}(?!\w)", re.I)
+
+
 def dimentica(nick: str) -> None:
     """Una persona vera ha chiuso l'account: via i suoi messaggi copiati qui, i rapporti e tutto ciò che la nomina."""
-    nome = re.compile(rf"(?<!\w){re.escape(nick)}(?!\w)", re.I)
+    nome = che_nomina(nick)
     with A.scrive() as c:
         for f in c.execute("SELECT filo id FROM messaggi m WHERE autore=? AND umano=1 AND id=(SELECT min(id) FROM messaggi WHERE filo=m.filo) AND filo IN (SELECT id FROM fili WHERE notizia IS NULL)", (nick,)).fetchall():
             c.execute("UPDATE fili SET chiuso=1, titolo='' WHERE id=?", (f["id"],))

@@ -14,6 +14,9 @@ const path = require('path');
 
 const MIO = '/_cancello';
 const VISTO = '__Host-visto';
+// Le code che social, newsletter e motori attaccano ai link per contare i clic: chi arriva così è uno che arriva, e vede la landing.
+const CODA = /^(utm_\w+|fbclid|igsh|igshid|gclid|gbraid|wbraid|msclkid|ttclid|twclid|li_fat_id|mc_cid|mc_eid|ref)$/;
+const iniziale = (url) => { const [strada, ...coda] = url.split('?'); return strada === '/' && [...new URLSearchParams(coda.join('?')).keys()].every(k => CODA.test(k)); };
 const VECCHIO = '__Host-cancello'; // chi era entrato con la password la landing l'ha già vista
 const DURATA = 180 * 86400; // secondi
 const OGNI = 20000; // il forum si rilegge al massimo ogni tanto, quante che siano le pagine aperte
@@ -183,9 +186,9 @@ function cancello({ verso, ora = Date.now }) {
 			const giusta = req.url === `${strada}?v=${f.v}`;
 			return esce(req, res, 200, f.corpo, { 'content-type': f.tipo, ...(giusta ? { 'cache-control': 'public, max-age=31536000, immutable', 'cloudflare-cdn-cache-control': 'max-age=31536000' } : {}) });
 		}
-		// Con qualcosa dopo il punto interrogativo è NodeBB che parla alla sua pagina: passa.
+		// Con altro dopo il punto interrogativo è NodeBB che parla alla sua pagina: passa.
 		// Un robot spesso non dice che cosa accetta, o accetta tutto: vede la stessa pagina di chi arriva la prima volta.
-		if (req.url === '/' && legge && !visto(req) && /text\/html|\*\/\*|^$/.test(req.headers.accept || '')) { return mostra(req, res); }
+		if (iniziale(req.url) && legge && !visto(req) && /text\/html|\*\/\*|^$/.test(req.headers.accept || '')) { return mostra(req, res); }
 		return passa(req, res);
 	});
 

@@ -175,12 +175,15 @@ async function nascondi({ pid, nascosto, motivo }) {
 		if (!tolto) {
 			return [200, {}];
 		}
-		const suo = Number(await db.getObjectField(NASCOSTI, pid)) === 1;
-		await db.deleteObjectField(NASCOSTI, pid);
-		if (suo) { // l'aveva tolto lui: torna in mano sua, e resta tolto
-			await chiHaTolto(uid);
+		if (Number(await db.getObjectField(NASCOSTI, pid)) === 1) { // l'aveva tolto lui: torna in mano sua, e resta tolto
+			await chiHaTolto(uid); // prima del segno: un secondo comando, arrivato in mezzo, deve trovare già il nome giusto
+			await db.deleteObjectField(NASCOSTI, pid);
 			return [200, {}];
 		}
+		if (Number(await (apre ? topics.getTopicField(p.tid, 'deleterUid') : posts.getPostField(pid, 'deleterUid'))) === uid) {
+			return [200, {}]; // è già tornato in mano sua: ripeterlo non lo ripubblica
+		}
+		await db.deleteObjectField(NASCOSTI, pid);
 		if (apre) {
 			await topics.restore(p.tid);
 			await M.temaRimesso({ topic: { tid: p.tid } });
@@ -234,9 +237,8 @@ async function puo(uid, cid, testo) {
 	}
 }
 
-async function fermati(da) {
-	await db.sortedSetsRemoveRangeByScore([FERMATI], '-inf', Date.now() - (30 * 86400000));
-	const righe = (await db.getSortedSetRangeByScore(FERMATI, 0, 500, da, '+inf')).map(x => x.split(':'));
+async function fermati(segnati) {
+	const righe = segnati.map(x => x.value.split(':'));
 	const chi = await user.getUsersFields(righe.map(x => Number(x[0])), ['username']);
 	return righe.map(([, quando, motivo], i) => ({ autore: chi[i] && chi[i].username, quando: Number(quando), motivo })).filter(x => x.autore);
 }
@@ -413,13 +415,27 @@ async function scritto(post) {
 	}
 }
 
+/* Una pagina di un elenco ordinato per data. Se ce n'è altro, "segue" è la data da cui ripartire: chi ha la stessa data dell'ultimo esce tutto insieme, sennò la pagina dopo sarebbe sempre questa. */
+async function unaPagina(chiave, da, quanti) {
+	const righe = await db.getSortedSetRangeByScoreWithScores(chiave, 0, quanti, da, '+inf');
+	if (righe.length < quanti) {
+		return { righe, segue: Infinity };
+	}
+	const ultima = righe.at(-1).score;
+	return { righe: [...righe.filter(x => x.score < ultima), ...await db.getSortedSetRangeByScoreWithScores(chiave, 0, -1, ultima, ultima)], segue: ultima + 1 };
+}
+
 async function novita(req) {
 	const da = Math.max(0, (parseInt(req.query.da, 10) || 0) - RITARDO);
 	const daIscritti = req.query.isc === undefined ? da : Math.max(0, (parseInt(req.query.isc, 10) || 0) - RITARDO); // un segno a parte: il programma li legge tutti la prima volta, senza rileggere i messaggi
 	const ora = Date.now();
 	const s = await personaggi();
-	const righe = await db.getSortedSetRangeByScoreWithScores(NOVITA, 0, QUANTI, da, '+inf');
-	const pids = righe.map(r => r.value);
+	await db.sortedSetsRemoveRangeByScore([FERMATI], '-inf', ora - (30 * 86400000));
+	// Il segno è uno per i tre elenchi: riparte da quello rimasto più indietro. Ciò che torna due volte il programma lo riconosce.
+	const [nuovi, tolti, nonUsciti] = await Promise.all([unaPagina(NOVITA, da, QUANTI), unaPagina(VIA, da, 1000), unaPagina(FERMATI, da, 500)]);
+	const segue = Math.min(nuovi.segue, tolti.segue, nonUsciti.segue);
+	const altro = segue < Infinity;
+	const pids = nuovi.righe.map(r => r.value);
 	const p = (await posts.getPostsFields(pids, ['pid', 'tid', 'uid', 'content', 'timestamp', 'edited', 'deleted', 'toPid'])).filter(x => x && x.pid && !x.deleted && Number(x.uid) > 0 && !s.has(Number(x.uid)));
 	const [t, u, senza] = await Promise.all([
 		db.getObjectsFields(p.map(x => `topic:${x.tid}`), ['cid', 'title', 'mainPid', 'deleted']), // dritto dal database: qui il titolo non ha le entità HTML
@@ -430,12 +446,10 @@ async function novita(req) {
 		pid: Number(x.pid), tid: Number(x.tid), cid: Number(t[i].cid), titolo: String(t[i].title), autore: u[i].username, testo: String(x.content),
 		quando: Number(x.timestamp), modificato: Number(x.edited) || 0, primo: Number(t[i].mainPid) === Number(x.pid), a: Number(x.toPid) || null,
 	})).filter((x, i) => !senza[i] && !Number(t[i].deleted) && x.cid !== Number(meta.config['personaggi:solo']));
-	const tolti = await db.getSortedSetRangeByScore(VIA, 0, 1000, da, '+inf');
-	const altro = righe.length === QUANTI;
 	return {
-		ora: altro ? righe.at(-1).score + RITARDO : ora, altro, messaggi, fermati: await fermati(da), ...await iscritti(daIscritti, ora),
-		via: tolti.map((x) => {
-			const [genere, ...id] = x.split(':');
+		ora: altro ? segue + RITARDO : ora, altro, messaggi, fermati: await fermati(nonUsciti.righe), ...await iscritti(daIscritti, ora),
+		via: tolti.righe.map((x) => {
+			const [genere, ...id] = x.value.split(':');
 			return { genere, id: genere === 'persona' ? id.join(':') : Number(id[0]) };
 		}),
 	};

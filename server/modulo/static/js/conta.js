@@ -24,4 +24,12 @@
 			if (io.uid > 0 && Date.now() - io.joindate < 600000) { conta('Iscrizione: riuscita', { da: 'forum' }); }
 		}).catch(() => {});
 	}
+
+	// Il primo messaggio di un account: quanti ne ha lo dice il forum, e a Plausible arriva solo che è successo. Un messaggio in attesa di approvazione non è ancora uscito.
+	window.jQuery(window).on('action:composer.topics.post action:composer.posts.reply action:quickreply.success', (e, { data } = {}) => {
+		if (!data || data.queued) { return; }
+		fetch('/api/self', { headers: { accept: 'application/json' } }).then(r => (r.ok ? r.json() : {})).then((io) => {
+			if (io.postcount === 1) { conta('Forum: primo messaggio'); }
+		}).catch(() => {});
+	});
 }());

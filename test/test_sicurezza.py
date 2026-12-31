@@ -4,6 +4,7 @@ import threading
 import time
 import unittest
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest import mock
@@ -11,6 +12,7 @@ from unittest import mock
 from base import A, Caso, Finto, G, V
 import freni
 import nodebb
+from notizie import scarica  # quella vera: base.Caso la spegne
 import rete
 import video
 
@@ -55,6 +57,55 @@ class Rete(unittest.TestCase):
             rete.collega("esempio.it", 443)
         self.assertEqual(visti, [("1.1.1.1", 443)])
         self.assertRaises(ValueError, rete.collega, "1.1.1.1", 22)
+
+    def test_le_fonti_passano_dal_proxy(self):
+        """Un nome che al controllo sta su internet e alla visita è di casa: il collegamento lo fa il proxy, sull'indirizzo controllato."""
+        class Casa(BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(302 if self.path == "/rinvia" else 200)
+                self.send_header("Location", f"http://altrove.prova:{self.server.server_address[1]}/")
+                self.end_headers()
+                self.wfile.write(b"di casa")
+
+            def log_message(self, *a):
+                pass
+        s = HTTPServer(("127.0.0.1", 0), Casa)
+        self.addCleanup(s.server_close)
+        self.addCleanup(s.shutdown)
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        porta, vero, chiesti = s.server_address[1], socket.getaddrinfo, []
+
+        def dns(casa, *a, **k):
+            if not casa.endswith(".prova"):
+                return vero(casa, *a, **k)
+            chiesti.append(casa)
+            return [(2, 1, 6, "", ("1.1.1.1" if chiesti.count(casa) == 1 else "127.0.0.1", porta))]
+        with mock.patch.object(rete, "PORTE", (80, 443, porta)), mock.patch.object(socket, "getaddrinfo", dns), mock.patch.dict("os.environ", {"no_proxy": "*", "NO_PROXY": "*"}):
+            for u in (f"http://rimbalzo.prova:{porta}/", f"https://sicuro.prova:{porta}/"):
+                with self.assertRaises(urllib.error.URLError, msg=u) as x:
+                    scarica(u)
+                self.assertIn("403", str(x.exception))
+            with mock.patch.object(rete, "indirizzi", lambda casa, p: ["127.0.0.1"]):  # la controprova: con un indirizzo buono arriva, anche dopo un rinvio
+                self.assertEqual(scarica(f"http://buono.prova:{porta}/rinvia"), b"di casa")
+
+    def test_tanti_collegamenti_insieme_non_si_perdono(self):
+        """I feed si leggono in dodici per volta: con la coda di fabbrica, cinque posti, il proxy ne perdeva fino a quattro a giro."""
+        dove, esiti, via = urllib.parse.urlsplit(rete.proxy()), [], threading.Barrier(60)
+
+        def uno():
+            via.wait(10)
+            try:
+                with socket.create_connection((dove.hostname, dove.port), timeout=10) as s:
+                    s.sendall(b"GET ftp://x/ HTTP/1.0\r\n\r\n")
+                    esiti.append(b"".join(iter(lambda: s.recv(4096), b"")).split()[1])
+            except OSError as x:
+                esiti.append(type(x).__name__)
+        fili = [threading.Thread(target=uno) for _ in range(60)]
+        for f in fili:
+            f.start()
+        for f in fili:
+            f.join(15)
+        self.assertEqual(esiti, [b"400"] * 60)
 
     def test_modelli_e_video_passano_dal_proxy(self):
         lanci = []

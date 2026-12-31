@@ -45,7 +45,17 @@ class _Rinvii(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-APRI = urllib.request.build_opener(_Rinvii)
+class _Proxy(urllib.request.BaseHandler):
+    """Ogni collegamento, anche dopo un rinvio, lo fa rete.py sull'indirizzo che ha controllato: qui il nome si risolverebbe due volte. Non è ProxyHandler, che su macOS salta il proxy per i siti esclusi nelle impostazioni o in NO_PROXY."""
+    handler_order = 100
+
+    def http_open(self, req):
+        req.set_proxy(rete.proxy().removeprefix("http://"), "http")
+
+    https_open = http_open
+
+
+APRI = urllib.request.build_opener(urllib.request.ProxyHandler({}), _Proxy, _Rinvii)
 
 
 def scarica(url: str, massimo: int = 3_000_000) -> bytes:

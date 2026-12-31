@@ -18,7 +18,7 @@ const db = {
 	sortedSetRemove: async (k, v) => { (insiemi[k] ||= new Map()).delete(String(v)); },
 	isSortedSetMember: async (k, v) => (insiemi[k] || new Map()).has(String(v)),
 	getSortedSetRangeByScore: async (k, a, n, da) => [...(insiemi[k] || new Map())].filter(x => x[1] >= da).map(x => x[0]),
-	getSortedSetRangeByScoreWithScores: async (k, a, n, da) => (k === 'personaggi:iscritti' ? [...(insiemi[k] || new Map())].filter(x => x[1] >= da).sort((x, y) => x[1] - y[1]).slice(a, n).map(([value, score]) => ({ value, score })) : []),
+	getSortedSetRangeByScoreWithScores: async (k, a, n, da) => [...(insiemi[k] || new Map())].filter(x => x[1] >= da).sort((x, y) => x[1] - y[1]).slice(a, n).map(([value, score]) => ({ value, score })),
 	getSortedSetRange: async k => (k === `group:${IA}:members` ? gruppi[IA].map(String) : []),
 	getObjectsFields: async (k, campi) => k.map(x => Object.fromEntries(campi.map(c => [c, (persone[x.split(':')[1]] || {})[c] ?? null]))),
 	sortedSetsRemoveRangeByScore: async () => {},

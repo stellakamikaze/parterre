@@ -1,4 +1,4 @@
-"""L'unica uscita verso internet di ciò che apre indirizzi scelti da altri: la ricerca sul web dei modelli e i video linkati dalle persone.
+"""L'unica uscita verso internet di ciò che apre indirizzi scelti da altri: la ricerca sul web dei modelli, i video linkati dalle persone, i feed e le pagine delle fonti (notizie.py).
 
 È un proxy su 127.0.0.1. Risolve il nome, rifiuta ogni indirizzo che non sta su internet (questo Mac, la rete di casa, quella privata di Tailscale) e si collega proprio all'indirizzo controllato: un nome che cambia risposta fra il controllo e la visita non serve a niente.
 Senza, WebFetch leggerebbe le pagine dei server di casa, e "facebook.com/flx/warn?u=http://127.0.0.1/..." farebbe aprire a yt-dlp un indirizzo interno.
@@ -119,11 +119,15 @@ class _Proxy(BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
 
+class _Porta(ThreadingHTTPServer):
+    request_queue_size = 128  # di fabbrica 5: i feed arrivano in dodici insieme, e chi trova la coda piena resta fuori
+
+
 def proxy() -> str:
     """L'indirizzo del proxy, che si accende la prima volta che serve."""
     with _LUCCHETTO:
         if "s" not in _ACCESO:
-            s = ThreadingHTTPServer(("127.0.0.1", 0), _Proxy)
+            s = _Porta(("127.0.0.1", 0), _Proxy)
             s.daemon_threads = True
             threading.Thread(target=s.serve_forever, daemon=True).start()
             _ACCESO["s"] = s

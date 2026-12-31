@@ -451,6 +451,30 @@ class Rapporti(Caso):
         self.assertEqual(A.valore("SELECT count(*) FROM ricordi"), 1)
         self.assertEqual(tuple(A.riga("SELECT chiuso, titolo FROM fili WHERE id=?", suo)), (1, ""))
 
+    def test_dimentica_chi_si_chiama_come_una_parola_qualunque(self):
+        """Un nome scelto apposta non fa sparire ciò che parla d'altro (revisione del 30/12/2026)."""
+        p, t = A.persona("Teo"), time.time()
+        for n in range(3):
+            self.notizia(f"Il comune cambia gli orari {n}", "Da oggi i bus passano ogni dieci minuti. " * 9, f"https://esempio.it/{n}")
+        with A.scrive() as c:
+            c.executemany("INSERT INTO ricordi(chi,testo,quando,con) VALUES(?,?,?,?)", [(p["id"], "Dalia mi ha detto che oggi piove.", t, "Dalia"), (p["id"], "Oggi ho riso.", t, ""), (p["id"], "Mi ha raccontato del treno.", t, "oggi"), (p["id"], "Ho discusso con Oggi del treno.", t, ""), (p["id"], "Ha ragione @oggi.", t, "")])
+            c.execute("INSERT INTO colloqui(id,uno,altro,perche,nato,ultimo,tetto) VALUES(1,'Teo','Dalia','x',?,?,4)", (t, t))
+            c.execute("INSERT INTO privati(colloquio,da,a,testo,quando) VALUES(1,'Teo','Dalia','Oggi non ho voglia, facciamo domani?',?)", (t,))
+            c.execute("INSERT INTO idee(chi,prima,adesso,quando) VALUES(?,'','Quello che oggi costa poco domani si paga.',?)", (p["id"], t))
+        A.nota("demone", "oggi riparte")
+        R.dimentica("oggi")
+        self.assertEqual([r["testo"] for r in A.righe("SELECT testo FROM ricordi ORDER BY id")], ["Dalia mi ha detto che oggi piove.", "Oggi ho riso."])
+        self.assertEqual([A.valore(f"SELECT count(*) FROM {x}") for x in ("privati", "registro")], [1, 1])
+        self.assertEqual(A.valore("SELECT adesso FROM idee"), "Quello che oggi costa poco domani si paga.")
+
+    def test_dimentica_un_nome_vero_anche_se_i_giornali_lo_scrivono(self):
+        for n in range(3):
+            self.notizia(f"Maria De Filippi torna in tv {n}", "Maria ha detto di sì. " * 9, f"https://esempio.it/{n}")
+        with A.scrive() as c:
+            c.execute("INSERT INTO ricordi(chi,testo,quando) VALUES(1,'maria ha raccontato del treno',?)", (time.time(),))
+        R.dimentica("maria")
+        self.assertEqual(A.valore("SELECT count(*) FROM ricordi"), 0)
+
     def test_la_vita_va_avanti_senza_toccare_la_scheda(self):
         prima = A.persona("Teo")
         R.vita_nuova(prima)

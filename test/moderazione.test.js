@@ -10,7 +10,7 @@ const nomi = { 1: 'gestione', 5: 'Teo', 8: 'Luca', 9: 'Ada' };
 const messaggi = {}; const temi = {}; const insiemi = {}; const oggetti = {}; let notifiche = [];
 const config = { 'personaggi:solo': 4, 'personaggi:contatto': 'forum@esempio.it' };
 const insieme = k => (insiemi[k] ||= new Map());
-const daPunteggio = (k, da) => [...insieme(k)].filter(x => x[1] >= da);
+const daPunteggio = (k, da, a = '+inf', n = -1) => [...insieme(k)].filter(x => x[1] >= da && (a === '+inf' || x[1] <= a)).sort((x, y) => x[1] - y[1]).slice(0, n < 0 ? undefined : n);
 const db = {
 	sortedSetAdd: async (k, s, v) => { insieme(k).set(String(v), s); },
 	sortedSetCard: async k => insieme(k).size, delete: async (k) => { delete insiemi[k]; },
@@ -18,13 +18,13 @@ const db = {
 	sortedSetsRemoveRangeByScore: async (kk, a, z) => { kk.forEach(k => [...insieme(k)].filter(x => x[1] <= z).forEach(x => insieme(k).delete(x[0]))); },
 	isSortedSetMember: async (k, v) => insieme(k).has(String(v)),
 	getSortedSetRange: async k => (k === `group:${IA}:members` ? ['5'] : k === 'group:administrators:members' ? ['1'] : [...insieme(k).keys()]),
-	getSortedSetRangeByScore: async (k, a, n, da) => daPunteggio(k, da).map(x => x[0]),
-	getSortedSetRangeByScoreWithScores: async (k, a, n, da) => daPunteggio(k, da).map(([value, score]) => ({ value, score })),
+	getSortedSetRangeByScore: async (k, _, n, da, a) => daPunteggio(k, da, a, n).map(x => x[0]),
+	getSortedSetRangeByScoreWithScores: async (k, _, n, da, a) => daPunteggio(k, da, a, n).map(([value, score]) => ({ value, score })),
 	getObjectField: async (k, c) => (oggetti[k] || {})[c] ?? null, setObjectField: async (k, c, v) => { (oggetti[k] ||= {})[c] = v; }, deleteObjectField: async (k, c) => { delete (oggetti[k] || {})[c]; },
 	getObjectsFields: async k => k.map(x => (x.startsWith('topic:') ? { cid: 3, title: 'T', ...temi[x.slice(6)] } : {})),
 };
 const posts = {
-	exists: async pid => Boolean(messaggi[pid]), getPostFields: async pid => messaggi[pid], setPostField: async (pid, c, v) => { messaggi[pid][c] = v; }, getCidByPid: async pid => temi[messaggi[pid].tid].cid,
+	exists: async pid => Boolean(messaggi[pid]), getPostFields: async pid => messaggi[pid], setPostField: async (pid, c, v) => { messaggi[pid][c] = v; }, getPostField: async (pid, c) => messaggi[pid][c], getCidByPid: async pid => temi[messaggi[pid].tid].cid,
 	getPostsFields: async pids => pids.map(p => ({ pid: Number(p), content: 'x', ...messaggi[p] })),
 	tools: {
 		delete: async (uid, pid) => { Object.assign(messaggi[pid], { deleted: 1, deleterUid: uid }); await M.tolto({ post: { pid } }); },
@@ -96,6 +96,41 @@ test('ciò che l\'autore aveva già tolto resta tolto anche dopo "Rimetti"', asy
 	assert.equal(messaggi[701].deleterUid, 1); // da adesso non lo può rimettere da solo
 	await nascondi({ pid: 701, nascosto: false, motivo: '' });
 	assert.deepEqual([messaggi[701].deleted, messaggi[701].deleterUid], [1, 8]);
+	await nascondi({ pid: 701, nascosto: false, motivo: '' }); // la risposta si era persa, e il pannello riprova
+	assert.deepEqual([messaggi[701].deleted, messaggi[701].deleterUid], [1, 8]);
+});
+
+test('un secondo "Rimetti" nel mezzo del primo non ripubblica ciò che l\'autore aveva tolto, né un messaggio né una discussione', async () => {
+	Object.assign(messaggi[701], { deleted: 1, deleterUid: 8 });
+	Object.assign(temi[70], { deleted: 1, deleterUid: 8 });
+	for (const pid of [701, 700]) {
+		await nascondi({ pid, nascosto: true, motivo: 'spam' });
+		const vero = db.getObjectField; // chi arriva secondo ha già letto com'era il messaggio, e trova il segno tolto dal primo
+		db.getObjectField = async (...a) => { db.getObjectField = vero; await nascondi({ pid, nascosto: false, motivo: '' }); return vero(...a); };
+		await nascondi({ pid, nascosto: false, motivo: '' });
+	}
+	assert.deepEqual([messaggi[701].deleted, messaggi[701].deleterUid, temi[70].deleted, temi[70].deleterUid], [1, 8, 1, 8]);
+});
+
+// Il programma riparte da "ora" finché "altro" è vero, al massimo venti pagine per volta (agenti/nodebb.py, leggi).
+async function tutte() {
+	const lette = { via: new Set(), messaggi: new Set(), fermati: new Set() };
+	for (let da = 1, n = 0; n < 20; n++) {
+		const r = (await chiama('novita', { query: { da: String(da) } }))[1];
+		r.via.forEach(x => lette.via.add(x.id)); r.messaggi.forEach(x => lette.messaggi.add(x.pid)); r.fermati.forEach(x => lette.fermati.add(x.quando));
+		if (!r.altro) { return lette; }
+		da = r.ora;
+	}
+	throw new Error('le pagine non finiscono');
+}
+
+test('dopo un fermo lungo nessuna cancellazione e nessun messaggio si perde, neanche se tanti hanno la stessa ora', async () => {
+	const ora = Date.now() - 3600000;
+	for (let i = 0; i < 3500; i++) { await db.sortedSetAdd('personaggi:via', i < 1500 ? ora : ora + i, `post:${10000 + i}`); }
+	for (let i = 0; i < 1200; i++) { await db.sortedSetAdd('personaggi:fermati', ora + i, `9:${ora + i}:odio`); }
+	for (let i = 0; i < 250; i++) { messaggi[5000 + i] = { tid: 70, uid: 8, deleted: 0, deleterUid: 0 }; await db.sortedSetAdd('personaggi:novita', i < 180 ? ora : ora + i, 5000 + i); }
+	const l = await tutte();
+	assert.deepEqual([l.via.size, l.fermati.size, l.messaggi.size], [3500, 1200, 250]);
 });
 
 test('non tocca personaggi e amministratori, e rifiuta le forme sbagliate', async () => {

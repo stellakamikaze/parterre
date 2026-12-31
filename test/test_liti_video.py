@@ -1,6 +1,7 @@
 """I video linkati dalle persone (video.py) e le liti (liti.py). Niente rete e niente modelli."""
 import json
 import random
+import signal
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -35,6 +36,19 @@ class Video(Caso):
             f = Path(t) / "s.it.vtt"
             f.write_text("WEBVTT\n\n00:01:02.000 --> 00:01:04.000\n<b>Ciao</b> a tutti\n\n00:01:04.000 --> 00:01:05.000\nCiao a tutti\n")
             self.assertEqual(video.righe_sottotitoli(f), [(62, "Ciao a tutti")])
+
+    def test_un_parlato_anomalo_si_accorcia_e_finisce(self):
+        """Pochi blocchi enormi: togliendone uno ogni otto non si scendeva mai sotto il massimo, e il programma restava lì."""
+        def basta(*a):
+            raise AssertionError("a_blocchi non finisce")
+        prima = signal.signal(signal.SIGALRM, basta)
+        self.addCleanup(signal.signal, signal.SIGALRM, prima)
+        self.addCleanup(signal.setitimer, signal.ITIMER_REAL, 0)
+        for r in ([(0, "a" * 200_000)], [(n * 30, "b" * 40_000) for n in range(7)], [(n * 30, "c" * 1000) for n in range(500)]):
+            signal.setitimer(signal.ITIMER_REAL, 2)
+            t = video.a_blocchi(r)
+            self.assertTrue(50 < len(t) <= 111_000 + 12 * len(t.splitlines()), len(t))
+        self.assertEqual(video.a_blocchi([(0, "ciao"), (3, "a tutti"), (60, "fine")]), "[0:00] ciao a tutti\n[1:00] fine")
 
     def test_prima_si_guarda_poi_si_risponde(self):
         A.imposta("acceso", 1)

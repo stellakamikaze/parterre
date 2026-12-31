@@ -135,6 +135,27 @@ class Pannello(Caso):
         self.fai(fai="modera", p=a, che="nascondi")  # "Va bene" premuto per sbaglio si corregge
         self.assertEqual(self.stato(a), "nascosto")
 
+    def test_una_pagina_superata_non_decide_sul_messaggio_nuovo(self):
+        """Il numero di una riga tolta non torna: chi ha la pagina vecchia aperta approverebbe un testo che non ha letto."""
+        def arriva(pid, chi, testo):
+            M.arrivato({"pid": pid, "tid": 70, "titolo": "", "primo": False, "autore": chi, "testo": testo, "quando": time.time() * 1000})
+            i = A.valore("SELECT id FROM moderazione WHERE esterno=?", pid)
+            with A.scrive() as c:
+                c.execute("UPDATE moderazione SET esito='dubbio', motivo='altro' WHERE id=?", (i,))
+            return i
+        vista = arriva(701, "Luca", "Prima versione")
+        nuova = arriva(701, "Luca", "Seconda versione")
+        M.tolto("post", 701)
+        altra = arriva(702, "Bruno", "Tutt'altro")
+        self.assertEqual(len({vista, nuova, altra}), 3)
+        self.assertLess(vista, nuova)
+        self.assertLess(nuova, altra)
+        for i in (vista, nuova):
+            self.assertEqual(self.fai(fai="modera", p=i, che="nascondi")[0], 400)
+        self.assertEqual((self.stato(altra), self.f.nascosti), ("", {}))
+        self.fai(fai="modera", p=altra, che="bene")
+        self.assertEqual(self.stato(altra), "a posto")
+
     def test_chi_forse_sta_male_non_si_nasconde(self):
         self.riga(700)
         i = self.riga(701, motivo="sta_male", testo="Non ce la faccio più")

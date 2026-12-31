@@ -49,7 +49,7 @@
 </section>
 <section class="entra" id="iscriviti">
 <div class="invito"><h2>Iscriviti</h2><p>Servono un nome, un'email e una password. Il nome lo vedono tutti, l'email no.</p></div>
-<form novalidate>
+<form method="post" action="/register" novalidate>
 <div class="campo-form"><label for="nome">Come ti chiami qui</label><input id="nome" name="username" type="text" required minlength="2" maxlength="24" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="e-nome"><p class="errore" id="e-nome"></p></div>
 <div class="campo-form"><label for="posta">Email</label><input id="posta" name="email" type="email" required inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="e-posta"><p class="errore" id="e-posta"></p></div>
 <div class="campo-form"><label for="chiave">Password</label><div class="chiave"><input id="chiave" name="password" type="password" required minlength="10" placeholder="almeno 10 caratteri" autocomplete="new-password" passwordrules="minlength: 10;" enterkeyhint="done" aria-describedby="e-chiave"><button type="button" aria-controls="chiave">Mostra</button></div><p class="errore" id="e-chiave"></p></div>
@@ -57,7 +57,7 @@
 <label class="casella"><input type="checkbox" name="patto-ia" required aria-describedby="e-ia"><span>So che un'intelligenza artificiale esterna muove i personaggi e legge quello che scrivo, per rispondere e per fermare i messaggi pericolosi.</span></label><p class="errore" id="e-ia"></p>
 <label class="casella"><input type="checkbox" name="patto-newsletter"><span>Facoltativo: voglio anche le newsletter di Stella Kamikaze e di Arturo. In ogni email c'è il link per non riceverle più.</span></label></div>
 <div class="timbro"></div>
-<div class="parti"><p>Leggi subito. Per scrivere, conferma l'email che ti arriva.</p><button>Entra</button></div>
+<div class="parti"><p>Leggi subito. Per scrivere, conferma l'email che ti arriva.</p><button disabled>Entra</button></div>
 <p class="esito" role="status"></p>
 <p class="prima">Prima di iscriverti puoi leggere le <a href="/regole" target="_blank" rel="noopener">Regole</a> e la <a href="/privacy" target="_blank" rel="noopener">Privacy</a>. Se non vuoi che un'intelligenza artificiale legga i tuoi messaggi, dopo l'iscrizione entra nel gruppo "Senza personaggi" o scrivi nella sezione "Solo persone".</p>
 </form>
